@@ -223,8 +223,14 @@ body{font-size:24px}#hp{height:28px;width:min(210px,25vw)}#hp b{font-size:23px;l
 // phones in a browser: show the game in a frame that is always sideways, so it works even when the phone's rotation is locked
 (()=>{if(window.IOSAPP||window.top!==window.self||!matchMedia('(pointer:coarse)').matches)return;window.SHELL=1;document.body.innerHTML='';document.documentElement.style.background='#0d0a22';
 const f=document.createElement('iframe');f.title='Last One Out';f.allow='web-share; clipboard-write; fullscreen; autoplay';f.src=location.href.split('#')[0]+(location.search?'&':'?')+'in=1'+location.hash;f.style.cssText='position:fixed;border:0;transform-origin:0 0;background:#0d0a22';document.body.append(f);
-const h=document.createElement('div');h.textContent='Hold your phone sideways';h.style.cssText='position:fixed;left:0;right:0;bottom:0;padding:14px;text-align:center;font:24px VT323,monospace;background:#ffd23f;color:#160f28;transition:opacity .6s;pointer-events:none';document.body.append(h);setTimeout(()=>h.style.opacity=0,5000);
-const fit=()=>{const w=innerWidth,t=innerHeight,up=t>w;h.style.display=up?'':'none';f.style.width=(up?t:w)+'px';f.style.height=(up?w:t)+'px';f.style.top='0';f.style.left=up?w+'px':'0';f.style.transform=up?'rotate(90deg)':'none';scrollTo(0,0)};fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300))})();
+let flip=0;try{flip=+localStorage.getItem('loo_flip')||0}catch(e){}
+const h=document.createElement('div');h.style.cssText='position:fixed;left:0;right:0;bottom:0;padding:10px;display:flex;gap:12px;align-items:center;justify-content:center;font:22px VT323,monospace;background:#ffd23f;color:#160f28';h.innerHTML='<span>Hold your phone sideways</span>';
+const b=document.createElement('button');b.textContent='Upside down? Flip it';b.style.cssText='font:22px VT323,monospace;padding:10px 14px;min-height:46px;border:3px solid #160f28;background:#e0401e;color:#fff';h.append(b);document.body.append(h);let hide=setTimeout(()=>h.remove(),12000);
+const fit=()=>{const w=innerWidth,t=innerHeight,up=t>w;h.style.display=up?'flex':'none';f.style.width=(up?t:w)+'px';f.style.height=(up?w:t)+'px';f.style.left=up&&!flip?w+'px':'0';f.style.top=up&&flip?t+'px':'0';f.style.transform=up?'rotate('+(flip?-90:90)+'deg)':'none';scrollTo(0,0)};
+const turn=v=>{if(v==flip)return;flip=v;try{localStorage.setItem('loo_flip',v)}catch(e){}fit()};b.onclick=()=>{clearTimeout(hide);hide=setTimeout(()=>h.remove(),4000);turn(flip?0:1)};
+// phones that share how they are held (most Androids) flip by themselves
+let seen=0;addEventListener('deviceorientation',e=>{if(e.gamma==null||Math.abs(e.beta)>50)return;const v=e.gamma>50?1:e.gamma<-50?0:-1;if(v<0||v==flip){seen=0;return}if(++seen>12){seen=0;turn(v)}});
+fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300))})();
 if(!window.SHELL)
 {
 // ---------- tuning: change these numbers to change how the game feels ----------
