@@ -209,6 +209,9 @@ body{font-size:24px}#hp{height:28px;width:min(210px,25vw)}#hp b{font-size:23px;l
 .steps{max-width:740px}.steps li{font-size:26px;padding:5px 14px}.tips div{font-size:22px}.tips img{width:36px;height:36px}.stats b{font-size:18px}.stats div{font-size:22px;padding:5px 14px}.pgear div{font-size:23px}.miss b{font-size:24px}.news span{font-size:21px}.news b{font-size:12px}.punch span,.tree span{font-size:20px}.tag{font-size:12px}
 #ov.title .pmenu{gap:3px}#ov.title .pmenu button{font-size:26px;min-height:46px}#ov.title p.rank{font-size:24px}#ov.title #box{grid-template-columns:1fr minmax(290px,370px)}}
 .holi .top{border-bottom:6px solid;border-image:repeating-linear-gradient(115deg,#e0302b 0 12px,#fff 12px 24px) 6}.holi #xp i{background:repeating-linear-gradient(115deg,#e0302b 0 12px,#fff 12px 24px)}.holi #ov.title .pmenu .big{background:#1f8a4f;border-color:#fff}
+.fest .top{border-bottom:6px solid;border-image:repeating-linear-gradient(115deg,var(--fa) 0 12px,var(--fb) 12px 24px) 6}.fest #xp i{background:repeating-linear-gradient(115deg,var(--fa) 0 12px,var(--fb) 12px 24px)}
+@media(pointer:coarse) and (min-width:1000px) and (min-height:700px){#ov:not(.stn) #box{zoom:1.35}#row,#goal,#slots,#tip,#combo{zoom:1.25}}
+.chl button:disabled{opacity:.55}.chl .chd{border-color:#7dffb8}.chl .chd em{color:#7dffb8}.abt{text-align:left;max-width:720px;margin:auto}.abt h3{margin:14px 0 4px;color:var(--yel)}.abt p{margin:4px 0;max-width:none!important}
 .half{display:grid;grid-template-columns:1fr 1fr;gap:inherit}#ov .half button{grid-template-columns:40px 1fr;padding-inline:10px;gap:8px;min-width:0}
 #ov.stn{padding:0;background:#101440;overflow:hidden}#ov.stn #box{position:absolute;inset:0;width:auto;max-width:none;margin:0;animation:none}#stnc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}#stui{position:absolute;inset:0;pointer-events:none}#stui>*{pointer-events:auto}
 #stui button{box-shadow:none;border:3px solid #4f4191;background:#17123af0;font-size:22px;padding:4px 12px;min-height:40px;min-width:0}#stui .red{background:#d9401e;border-color:#ffd23f}#stui .grn{background:#1f8a4f;border-color:#7dffb8}
@@ -331,7 +334,7 @@ const RANKS=['Probie','Firefighter','Engineer','Lieutenant','Captain','Chief'],R
 const starsAll=()=>Object.values(save.stars).reduce((a,b)=>a+b,0);
 const rankOf=()=>{let r=0;RANKAT.forEach((v,i)=>{if(save.badges.length>=v)r=i});return r};
 const unlocked=k=>has('fit',k);
-const howGet=o=>{const[a,b]=o.u.split(':');return a=='win'?'Win '+LEVELS.find(L=>L.id==b).n:a=='stars'?'Earn '+b+' stars':a=='lvl'?'Reach firefighter level '+b:a=='holi'?'Free in December':a=='wheel'?'Win it on the prize wheel':a=='king'?'The Fire King drops it (rare)':'Last '+(b/60)+' minutes in Survival'};
+const howGet=o=>{const[a,b]=o.u.split(':');return a=='win'?'Win '+LEVELS.find(L=>L.id==b).n:a=='stars'?'Earn '+b+' stars':a=='lvl'?'Reach firefighter level '+b:a=='fest'?'Free '+{val:"around Valentine's Day",eas:'around Easter',jul:'around the Fourth of July',hal:'around Halloween'}[b]:a=='chal'?'Beat every challenge':a=='holi'?'Free in December':a=='wheel'?'Win it on the prize wheel':a=='king'?'The Fire King drops it (rare)':'Last '+(b/60)+' minutes in Survival'};
 const dif=()=>save.diff??0,AIR=()=>[70,50,38][dif()];
 const keep=()=>{if(G&&G.tr||CO.cur==2)return;try{localStorage.setItem('lastoneout',JSON.stringify(save))}catch(e){}};
 const fresh=n=>({news:[],L:n,t:0,x:0,y:70,hp:100+save.hp*10,max:100+save.hp*10,face:1,walk:0,inv:0,lv:1,xp:0,need:12,kills:0,saved:0,tot:0,coins:0,it:Object.assign({hose:1},GEAR[save.start]&&save.own.includes(save.start)?{[save.start]:1}:{}),cd:{},foes:[],shots:[],eshots:[],zones:[],drops:[],hyd:[],lobs:[],ppl:[],sw:[],lit:{},spawn:0,pplT:4,ang:0,boss:0,bi:0,picks:0,ring:0,fire:0,fl:0,done:0,map:null,ex:{x:0,y:0},out:0});
@@ -368,7 +371,7 @@ function block(i,j){
   if(k=='ruin'){scat('wall',4,150);scat('barrel',4,120);scat('rubble',6,95)}
   if(k=='yard'){scat('box',5,160,230);scat('drum',8,60);scat('crate',4,80)}
   if(LV().th=='yard')scat('slick',7,130,90)}
- if(holi()&&k!='woods'){if(far(212,212,75))add('xmas',212,212);scat('snowman',2,85)}if(holi()&&k=='woods')scat('snowman',2,80,60);
+ if(holi()&&k!='woods'){if(far(212,212,75))add('xmas',212,212);scat('snowman',2,85)}if(holi()&&k=='woods')scat('snowman',2,80,60);if(fest()){const p=FEST[fest()].p,m=k=='woods'?60:205;scat(p[0],3,80,m);scat(p[1],1,90,m)}
  blocks.set(id,l);return l}
 function propsIn(l,t,r,b){
  if(G.map)return G.map.props.filter(p=>p.x>l&&p.x<r&&p.y>t&&p.y<b);
@@ -523,7 +526,7 @@ function rescue(p){wackSave(p);crewTry(p);p.done=1;G.saved++;save.saved++;G.coin
 const STALL=45;
 function spread(dt){const k=[G.fl,G.saved,G.map.rooms.filter(r=>r.seen).length,G.foes.reduce((a,e)=>a+(e.k=='spot'?1+Math.round(e.hp):0),0)].join();
  if(k!=G.stK||G.cpr||G.ppl.some(p=>p.on)){G.stK=k;G.st=0;G.stW=0;return}
- if((G.st=(G.st||0)+dt)<STALL||(G.stW-=dt)>0)return;if(G.st<STALL+1)say('The fire is spreading! Keep moving');G.stW=3.5;zone('fire',G.x,G.y+14,56,1.2,3,12);if(G.foes.length<60)spawnFoe('flame',G.x+(Math.random()<.5?210:-210),G.y+R(60,-60))}
+ if(G.map&&G.out){G.st=0;return}if((G.st=(G.st||0)+dt)<STALL||(G.stW-=dt)>0)return;if(G.st<STALL+1)say('The fire is spreading! Keep moving');G.stW=3.5;zone('fire',G.x,G.y+14,56,1.2,3,12);if(G.foes.length<60)spawnFoe('flame',G.x+(Math.random()<.5?210:-210),G.y+R(60,-60))}
 function goals(dt){ // what each kind of level asks for
  if(G.tr)return trainStep(dt);if(G.home)return homeStep(dt);if(G.tk)return tkGoals(dt);tkMorph();if(G.tk)return;
  const L=LV(),m=G.t/60;
@@ -665,7 +668,7 @@ const STEPS={
 function picOf(k){return k=='spot'?pic(k,foeSpr('spot',0)):k=='man'?pic(k,person(2,0)):k=='fox'?pic(k,fox(0)):k=='flame'?pic(k,foeSpr('flame',0)):k=='clock'?pic(k,hero(0)):k=='truckS'?pic(k,truckP()):k=='hyd'?pic(k,hydB()):k=='pup'?pic(k,petSpr('dog',0,'def')):FOES[k]&&FOES[k].big?pic(k,foeSpr(k,0)):k=='oilboss'?pic(k,foeSpr('slick',0)):pic(k,prop(k))}
 const TIPS=()=>`<div class="tips">${[[pic('drop',pixels('d1',['..k..','.kck.','kcwck','kccck','.kkk.'],{c:'#5fd4ff'})),'Water drops fill the blue bar. Full bar = an upgrade.'],[pic('lst',starS()),'Purple stars raise your firefighter level for good.'],[picOf('man'),'HELP shows the seconds left. Too late? Match the arrows for CPR.'],[pic('noz',nozzle()),fine?'Move with WASD or arrow keys. Aim with the mouse.':'Left thumb walks. Right thumb aims the hose.']].map(([p,t])=>`<div><img src="${p}" alt=""><span>${t}</span></div>`).join('')}</div>`;
 function brief(){mode='brief';$('#hud').style.display='none';const L=LV();
- show(`<h2>${L.n}</h2><p>${G.tw?'<b class="twist">Weekly challenge: '+wk()[1]+'.</b> '+wk()[2]+' ':''}${G.chain>1?`<b class="twist">Mission ${G.chain}.</b> You keep all your upgrades, but the fires are tougher.${isKing()?'<br><b class="y">The FIRE KING is waiting at the end!</b>':''}`:''}</p><ol class="steps">${STEPS[L.id].map(([k,t],i)=>`<li><img src="${picOf(k)}" alt=""><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol>${save.runs>2||save.trained?'':TIPS()}${G.petk&&G.petk!='none'?`<p class="dd"><b>${PETS[G.petk].n.split(' the ')[0]} is coming with you.</b> ${fine?'Press E':'Tap the pet button'} for ${PETPOW[G.petk].n}: ${PETPOW[G.petk].d}</p>`:''}<div class="btns"><button class="go" data-act="go">Let's go!</button></div>`)}
+ show(`<h2>${L.n}</h2><p>${G.tw?'<b class="twist">'+(G.chl?'Challenge: ':'Weekly challenge: ')+twOf(G.tw)[1]+'.</b> '+twOf(G.tw)[2]+' ':''}${G.chain>1?`<b class="twist">Mission ${G.chain}.</b> You keep all your upgrades, but the fires are tougher.${isKing()?'<br><b class="y">The FIRE KING is waiting at the end!</b>':''}`:''}</p><ol class="steps">${STEPS[L.id].map(([k,t],i)=>`<li><img src="${picOf(k)}" alt=""><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol>${save.runs>2||save.trained?'':TIPS()}${G.petk&&G.petk!='none'?`<p class="dd"><b>${PETS[G.petk].n.split(' the ')[0]} is coming with you.</b> ${fine?'Press E':'Tap the pet button'} for ${PETPOW[G.petk].n}: ${PETPOW[G.petk].d}</p>`:''}<div class="btns"><button class="go" data-act="go">Let's go!</button></div>`)}
 function howTo(){toMenu();show(`${topBar('How to play')}<p>Spray the fires before they reach you. Your job shows at the top of the screen.</p>${TIPS()}<div class="btns"><button class="go" data-act="train">Play the training</button></div>`)}
 function goalText(){const L=LV();if(G.tr)return'';if(G.home)return hasTruck()?'Grab your loot, then go back to the fire truck':'Grab your loot, then climb the ladder';if(G.tk)return tkGoal();if(G.foes.some(big))return'Beat the boss!';
  if(L.k=='rooms')return G.map.last?'Beat the boss!':G.out?'Floor clear! Go to the stairs':'Big fires left on this floor: '+left();
@@ -678,7 +681,7 @@ function show(html,dim=1){box.innerHTML=html;box.className=mode=='pick'||mode=='
 function play(){mode='play';ov.style.display='none';$('#hud').style.display='block'}
 function start(n=0,brief0=1,tw='',carry=null){CARRY=null;
  try{snd=snd||new(window.AudioContext||window.webkitAudioContext)();snd.resume()}catch(e){}
- G=fresh(n);G.tw=tw;if(tw=='train'){G.tw='';G.it={hose:1};G.tr={i:-1,w:0,save:JSON.stringify(save)}}startMore();blocks.clear();fx=[];decals=[];nums=[];fade=[];stop=0;kick=0;bossT=9;shake=0;words=[];shouts=[];xps=[];xpSum=0;hudKey='';cam={x:G.x,y:G.y};keys={};joy=null;play();
+ G=fresh(n);G.tw=tw;G.chl=CHN;CHN=0;if(tw=='train'){G.tw='';G.it={hose:1};G.tr={i:-1,w:0,save:JSON.stringify(save)}}startMore();blocks.clear();fx=[];decals=[];nums=[];fade=[];stop=0;kick=0;bossT=9;shake=0;words=[];shouts=[];xps=[];xpSum=0;hudKey='';cam={x:G.x,y:G.y};keys={};joy=null;play();
  G.picks=carry?0:Math.round((LV().D-1)*1.6);if((save.runs||0)<3&&!carry&&!tw)G.need=7;G.chain=1;G.from=n;
  if(carry){Object.assign(G,{it:{...carry.it},lv:carry.lv,xp:carry.xp,need:carry.need,max:carry.max,hp:carry.max,cprN:carry.cprN,chain:carry.chain,from:carry.from})}
  save.runs=(save.runs||0)+1;keep();if(brief0)brief();
@@ -709,16 +712,16 @@ const starRow=n=>`<div class="stars">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"
 function end(win){if(CO.on&&!CO.guest)coSend({t:'end',win:win?1:0,s:coSnap()});
  mode='over';G.lost=!win;const L=LV(),c=(G.coins+Math.floor(G.kills/5)+Math.min(60,Math.floor(G.t/6))+(win?Math.round(60+40*L.D):0))*(G.tw=='giant'?2:1);let st=0;
  save.coins+=c;if(L.k=='endless')save.best=Math.max(save.best,Math.floor(G.t));
- if(win&&isKing())save.st.king=1;if(win){st=1+(G.saved>=(L.k=='rooms'?G.tot:5)?1:0)+(G.hp>=G.max*.5?1:0);if(L.k=='truck')st=1+(G.tk.n?0:1)+(G.tk.hp>=G.tk.max*.5?1:0);save.stars[L.id]=Math.max(save.stars[L.id]||0,st);save.st.wins++;if(dif()==2)save.st.hero++;if(L.k=='truck'){save.tks=save.tks||{};save.tks[G.tb]=Math.max(save.tks[G.tb]||0,st)}if(G.tw&&save.wk!=wkNum()){save.wk=wkNum();save.st.weekly++;save.coins+=300;save.spins++;G.news.push([medal('wk','#54b4ff',1),'Weekly challenge done!','+300 coins and a free wheel spin'])}}addScore(win,st);endHook(win);medals();const nw=G.news;
+ if(win&&isKing())save.st.king=1;if(win){st=1+(G.saved>=(L.k=='rooms'?G.tot:5)?1:0)+(G.hp>=G.max*.5?1:0);if(L.k=='truck')st=1+(G.tk.n?0:1)+(G.tk.hp>=G.tk.max*.5?1:0);save.stars[L.id]=Math.max(save.stars[L.id]||0,st);save.st.wins++;if(dif()==2)save.st.hero++;if(L.k=='truck'){save.tks=save.tks||{};save.tks[G.tb]=Math.max(save.tks[G.tb]||0,st)}if(G.chl)chalWin();else if(G.tw&&save.wk!=wkNum()){save.wk=wkNum();save.st.weekly++;save.coins+=300;save.spins++;G.news.push([medal('wk','#54b4ff',1),'Weekly challenge done!','+300 coins and a free wheel spin'])}}addScore(win,st);endHook(win);medals();const nw=G.news;
  keep();shake=0;const run=!G.tw&&L.k!='endless'&&L.k!='truck',nl=run?RUNS[(RUNS.indexOf(G.L)+1)%RUNS.length]:G.L,n=run&&LEVELS[nl],nb=L.k=='truck'&&win&&tkNext();
  CARRY=win&&run?{it:{...G.it},lv:G.lv,xp:G.xp,need:G.need,max:G.max,cprN:G.cprN||0,vol:crewOn().map(v=>({c:v.c,an:v.an})),chain:G.chain+1,from:G.from,L:nl,p2:CO.on&&!CO.guest?{it:{...P2.it},max:P2.max}:null}:null;save.st.run=Math.max(save.st.run||0,win&&run?G.chain:0);keep();
- show(`<h2>${win?(run&&G.chain>1?'Mission '+G.chain+' complete!':'The fire is out!'):'The crew pulled you out'}</h2>${win?(CARRY?`<p class="dd">Next call: you keep your upgrades, but it gets tougher.${CARRY.chain%KING_EVERY==0?' <b class="y">The Fire King is next!</b>':''}</p>`:''):`<p class="dd">${G.chain>1?'Your run ended on mission '+G.chain+'. Start a new one!':'Grab some upgrades and go again!'}</p>`}${win?starRow(st)+`${st<3?`<p class="dd">For 3 stars: ${L.k=='truck'?'never let the truck break down, and finish with half its health':(L.k=='rooms'?'save everyone':'save 5')+' and finish with half your health'}.</p>`:''}`:''}<div class="stats"><div><b>${mmss(G.t)}</b>time</div><div><b>${G.saved}${L.k=='rooms'?'/'+G.tot:''}</b>saved</div>${G.dead?`<div><b class="bad">${G.dead}</b>lost</div>`:''}<div><b>${G.kills}</b>fires out</div><div><b>+${c}</b>coins</div></div>${G.score?`<p class="scl">Score <b>${pts(G.score)}</b>${G.sbest?`<i class="tag">${G.sbest}</i>`:''}</p>`:''}${nextHtml()}${xpBlock()}<div class="btns">${win&&n?`<button class="go" ${CARRY?'data-next="1"':'data-go="'+nl+'"'}>Next call</button><button ${G.tw?'data-week="1"':'data-go="'+G.L+'"'}>Again</button>`:`${nb?`<button class="go" data-tkb="${nb}">Next boss: ${TKBS[nb][0]}</button>`:''}<button class="${nb?'':'go'}" ${L.k=='truck'?'data-tkb="'+G.tb+'"':G.tw?'data-week="1"':'data-go="'+(G.chain>1?G.from:G.L)+'"'}>${win?'Play again':G.chain>1?'Start over':'Try again'}</button>`}<button data-act="calls">All calls</button><button data-act="stn">My station</button><button data-act="shop">Shop${save.nw?'<i class="tag">NEW</i>':''}</button></div>${nw.length?`<h3>New stuff!</h3><div class="news">${nw.map(([p,t,s])=>`<div><img src="${p}" alt=""><b>${t}</b><span>${s}</span></div>`).join('')}</div>`:''}`)}
+ show(`<h2>${win?(run&&G.chain>1?'Mission '+G.chain+' complete!':'The fire is out!'):'The crew pulled you out'}</h2>${win?(CARRY?`<p class="dd">Next call: you keep your upgrades, but it gets tougher.${CARRY.chain%KING_EVERY==0?' <b class="y">The Fire King is next!</b>':''}</p>`:''):`<p class="dd">${G.chain>1?'Your run ended on mission '+G.chain+'. Start a new one!':'Grab some upgrades and go again!'}</p>`}${win?starRow(st)+`${st<3?`<p class="dd">For 3 stars: ${L.k=='truck'?'never let the truck break down, and finish with half its health':(L.k=='rooms'?'save everyone':'save 5')+' and finish with half your health'}.</p>`:''}`:''}<div class="stats"><div><b>${mmss(G.t)}</b>time</div><div><b>${G.saved}${L.k=='rooms'?'/'+G.tot:''}</b>saved</div>${G.dead?`<div><b class="bad">${G.dead}</b>lost</div>`:''}<div><b>${G.kills}</b>fires out</div><div><b>+${c}</b>coins</div></div>${G.score?`<p class="scl">Score <b>${pts(G.score)}</b>${G.sbest?`<i class="tag">${G.sbest}</i>`:''}</p>`:''}${nextHtml()}${xpBlock()}<div class="btns">${win&&n?`<button class="go" ${CARRY?'data-next="1"':'data-go="'+nl+'"'}>Next call</button><button ${G.chl?'data-chal="'+G.L+'"':G.tw?'data-week="1"':'data-go="'+G.L+'"'}>Again</button>`:`${nb?`<button class="go" data-tkb="${nb}">Next boss: ${TKBS[nb][0]}</button>`:''}<button class="${nb?'':'go'}" ${L.k=='truck'?'data-tkb="'+G.tb+'"':G.chl?'data-chal="'+G.L+'"':G.tw?'data-week="1"':'data-go="'+(G.chain>1?G.from:G.L)+'"'}>${win?'Play again':G.chain>1?'Start over':'Try again'}</button>`}<button data-act="calls">All calls</button><button data-act="stn">My station</button><button data-act="shop">Shop${save.nw?'<i class="tag">NEW</i>':''}</button></div>${nw.length?`<h3>New stuff!</h3><div class="news">${nw.map(([p,t,s])=>`<div><img src="${p}" alt=""><b>${t}</b><span>${s}</span></div>`).join('')}</div>`:''}`)}
 const wallet=()=>save.coins+(G?G.coins:0);
 const toMenu=()=>{if(CO.on&&CO.guest)coLeave();if(CO.on&&!CO.guest&&G)coSend({t:'lobby'});if(G&&G.tr)trainRestore();mode='menu';G=null;$('#hud').style.display='none'};
 function menu(){if(CO.on||CO.ws)coLeave();holiGift();toMenu();const tag=t=>`<i class="tag">${t}</i>`;
- show(`<h1>Last<br>One Out${holi()?'<i class="hh">Happy holidays!</i>':''}</h1><div class="pmenu">${mrow('calls',picon('play'),'Play','','big')}${mrow('stn',picon('helmet'),'My fire station',save.stnw||!save.stn?tag('NEW'):'')}${mrow('daily',picon('gift'),'Daily + wheel',spinReady()?tag('SPIN'):'')}${mrow('shop',picon('coin'),'Shop',tag(save.nw?'NEW':'PETS + SKINS'))}${mrow('codes',chestPic(1),'Keep my stuff')}<div class="half">${mrow('how',picon('help'),'Help')}${mrow('settings',picon('gear'),'Settings')}</div></div><p class="rank"><img src="${mePic()}" alt=""><span><b>${RANKS[rankOf()]}</b>, level ${save.lvl}<br>${save.coins} coins</span></p>`,2)}
+ show(`<h1>Last<br>One Out${holi()?'<i class="hh">Happy holidays!</i>':fest()?`<i class="hh">${FEST[fest()].t}</i>`:''}</h1><div class="pmenu">${mrow('calls',picon('play'),'Play','','big')}${mrow('stn',picon('helmet'),'My fire station',save.stnw||!save.stn?tag('NEW'):'')}${mrow('daily',picon('gift'),'Daily + wheel',spinReady()?tag('SPIN'):'')}${mrow('shop',picon('coin'),'Shop',tag(save.nw?'NEW':'PETS + SKINS'))}${mrow('codes',chestPic(1),'Keep my stuff')}<div class="half">${mrow('how',picon('help'),'Help')}${mrow('settings',picon('gear'),'Settings')}</div></div><p class="rank"><img src="${mePic()}" alt=""><span><b>${RANKS[rankOf()]}</b>, level ${save.lvl}<br>${save.coins} coins</span></p>`,2)}
 function calls(){toMenu();
- show(`${topBar('Pick a call')}${CARRY?`<div class="btns"><button class="go" data-next="1">Keep your run going: mission ${CARRY.chain}</button></div>`:''}<div class="btns diff">${['Rookie','Firefighter','Hero'].map((n,i)=>`<button data-diff="${i}" class="${dif()==i?'on':''}">${n}</button>`).join('')}</div><p class="dd">${['Softer hits, and people can wait longer.','The normal game.','Harder hits, and less time to save people.'][dif()]}</p><div class="cards calls">${ORDER.map(i=>[LEVELS[i],i]).map(([L,i])=>`<button data-go="${i}"><img src="${scene(L.id)}" alt=""><b>${L.n}</b>${L.k=='endless'?`<em>Best ${mmss(save.best)}</em>`:starRow(save.stars[L.id]||0)}</button>`).join('')}${weekCard()}</div>`);const g=box.querySelector('[data-go]');if(g)g.focus({preventScroll:true})}
+ show(`${topBar('Pick a call')}${CARRY?`<div class="btns"><button class="go" data-next="1">Keep your run going: mission ${CARRY.chain}</button></div>`:''}<div class="btns diff">${['Rookie','Firefighter','Hero'].map((n,i)=>`<button data-diff="${i}" class="${dif()==i?'on':''}">${n}</button>`).join('')}</div><p class="dd">${['Softer hits, and people can wait longer.','The normal game.','Harder hits, and less time to save people.'][dif()]}</p><div class="cards calls">${ORDER.map(i=>[LEVELS[i],i]).map(([L,i])=>`<button data-go="${i}"><img src="${scene(L.id)}" alt=""><b>${L.n}</b>${L.k=='endless'?`<em>Best ${mmss(save.best)}</em>`:starRow(save.stars[L.id]||0)}</button>`).join('')}${weekCard()}${chalCard()}</div>`);const g=box.querySelector('[data-go]');if(g)g.focus({preventScroll:true})}
 function medals(){if(G&&G.tr)return[];const out=[];
  for(const[k,n,d,c,col,f]of BADGES)if(!save.badges.includes(k)&&f()){save.badges.push(k);save.coins+=c;out.push([medal(k,col,1),'Badge: '+n,d+'. +'+c+' coins']);if(G&&mode=='play'){say('Badge earned: '+n+'! +'+c+' coins');beep(880,.25,'square',.05,1760);addFx({k:'ring',x:G.x,y:G.y,t:.6,r:150,c:'#ffd23f'})}}
  for(const c in CAT)for(const k in CAT[c]){const o=CAT[c][k],id=ownK(c,k);if(o.u&&o.u!='wheel'&&!save.seen.includes(id)&&has(c,k)){save.seen.push(id);save.nw=1;out.push([itemPic(c,k),'New '+CATN[c]+': '+o.n,'Find it in the Shop'])}}
@@ -1164,7 +1167,7 @@ function draw(){
  x.setTransform(dpr,0,0,dpr,0,0);
  const low=G.hp/G.max<.35;x.imageSmoothingEnabled=true;x.drawImage(vig(0),0,0,W,H);if(low){x.globalAlpha=calm?.6:.5+.3*Math.sin(clock*6);x.drawImage(vig(1),0,0,W,H);x.globalAlpha=1}x.imageSmoothingEnabled=false;
  if(M&&!M.last)minimap();
- {const v=bossT<3?'hidden':'';if($('#goal').style.visibility!=v)$('#goal').style.visibility=v}
+ {const v=bossT<3||goalDim()?'hidden':'';if($('#goal').style.visibility!=v)$('#goal').style.visibility=v}
  if(bossT<3){const u=Math.min(1,bossT*4,(3-bossT)*4),h=H*.13*u;rect(x,'#05030c',0,0,W,h);rect(x,'#05030c',0,H-h,W,h);x.globalAlpha=u;const s=Math.min(52,(W-40)/bossName.length);x.font=s+'px "Press Start 2P",monospace';x.lineWidth=s*.34;x.strokeStyle=INK;x.lineJoin='miter';x.strokeText(bossName,W/2,H*.27);x.fillStyle='#ff8a1f';x.fillText(bossName,W/2,H*.27);x.fillStyle='#ffd23f';x.save();x.beginPath();x.rect(0,0,W,H*.27-s*.5);x.clip();x.fillText(bossName,W/2,H*.27);x.restore();x.globalAlpha=1}
  else if(bs.length||M&&!G.home){const e=bs[0],n=e?e.name:L.bar,q=e?Math.max(0,e.hp/e.max):houseHp(),w=Math.min(520,W-(M&&!M.last?W<620?190:260:48)),y=H-36,a=M&&!M.last&&W<620?14+w/2:W/2;rect(x,INK,a-w/2-5,y-5,w+10,24);rect(x,'#45152a',a-w/2,y,w,14);rect(x,e&&e.sh?'#6fe0ff':'#e0301e',a-w/2,y,w*q,14);rect(x,e&&e.sh?'#d8f7ff':'#ff8a2e',a-w/2,y,w*q,5);x.font='13px "Press Start 2P",monospace';x.textAlign='center';x.lineWidth=6;x.strokeStyle=INK;x.strokeText(n,a,y-12);x.fillStyle='#fff';x.fillText(n,a,y-12)}
  if(!fine||joy2)drawSticks();else if(joy)stickArt(joy.x,joy.y,joy.dx,joy.dy,'#ffffff',.5)
@@ -1196,7 +1199,7 @@ function poster(){
  for(let i=0;i<w/13+1;i++)im(foeFire(f(i*2.3)),i*13,gy+4,i%3?1:1.5);
  rect(x,'#2a2350',0,gy,w,h-gy);rect(x,'#4a3f78',0,gy,w,2);for(let i=0;i<w/30+1;i++)rect(x,'#ffcf4a',i*30-8,gy+14,14,2);x.globalCompositeOperation='lighter';for(let i=0;i<w/40+1;i++)shine('#ff6a1a',i*40,gy+2,34,.25);x.globalCompositeOperation='source-over';x.globalAlpha=1;
  holiTitle(w,h,gy,im);im(htruck(),w*(wide?.9:.98),gy+15,1,-1);
- const gang=wide?[[.06,'blue'],[.16,'flame'],[.255,'ember'],[.35,'smoke'],[.44,'spark']]:[[.08,'blue'],[.3,'flame'],[.48,'ember']];for(const[i,k]of gang){const u=k=='smoke'?1:2,hp=k=='smoke'?0:Math.round(Math.abs(Math.sin(c*5+i*20))*9);x.globalAlpha=.4;rect(x,'#05030f',i*w-12,gy+20,24,3);x.globalAlpha=1;im(foeSpr(k,f(i*40)),i*w,gy+23-hp,u);if(holi()&&k!='smoke')im(hatS(),i*w,gy+23-hp-foeSpr(k,0).c.height*u*.86,u*.8);}
+ const gang=wide?[[.06,'blue'],[.16,'flame'],[.255,'ember'],[.35,'smoke'],[.44,'spark']]:[[.08,'blue'],[.3,'flame'],[.48,'ember']];for(const[i,k]of gang){const u=k=='smoke'?1:2,hp=k=='smoke'?0:Math.round(Math.abs(Math.sin(c*5+i*20))*9);x.globalAlpha=.4;rect(x,'#05030f',i*w-12,gy+20,24,3);x.globalAlpha=1;im(foeSpr(k,f(i*40)),i*w,gy+23-hp,u);if((holi()||fest())&&k!='smoke')im((fest()?fhatS:hatS)(),i*w,gy+23-hp-foeSpr(k,0).c.height*u*.86,u*.8);}
  // the hero, spraying
  const K=wide?4:3,hx=Math.round(w*(wide?.74:.76)),hy=gy+24;const nx=hx-14*K,ny=hy-6*K,ex=w*(wide?.4:.2),ey=gy-6,arc=u=>[nx+(ex-nx)*u,ny+(ey-ny)*u-Math.sin(u*Math.PI)*h*(wide?.2:.12)];
  for(let p=0;p<3;p++)for(let i=0;i<90;i++){const u=i/90,[a,b]=arc(u),q=Math.round([7,5,2][p]*(.5+u)+Math.sin(u*30-c*24)*.8);rect(x,['#1f6fd0','#5fd0ff','#f2fdff'][p],Math.round(a-q/2),Math.round(b-q/2),q,q)}
@@ -1415,7 +1418,7 @@ const PAINTS={red:{n:'Fire red',d:'The classic'},
  pink:{n:'Hot pink',d:'Turn heads',u:'wheel',h:[255,79,147]}};
 const CAT={fit:OUTFITS,pet:PETS,hs:STREAMS,paint:PAINTS},DEF={fit:'classic',pet:'none',hs:'blue',paint:'red'},CATN={fit:'outfit',pet:'pet',hs:'hose skin',paint:'truck paint'};
 const ownK=(c,k)=>c=='fit'?k:c+':'+k;
-function has(c,k){const o=CAT[c][k];if(!o)return false;if(save.own.includes(ownK(c,k)))return true;if(o.u=='wheel'||o.u=='king'||o.u=='holi'||o.c&&!o.u)return false;if(!o.u)return true;
+function has(c,k){const o=CAT[c][k];if(!o)return false;if(save.own.includes(ownK(c,k)))return true;if(o.u=='wheel'||o.u=='king'||o.u=='holi'||/^(fest|chal)/.test(o.u)||o.c&&!o.u)return false;if(!o.u)return true;
  const[a,b]=o.u.split(':');return a=='win'?!!save.stars[b]:a=='stars'?starsAll()>=+b:a=='lvl'?save.lvl>=+b:save.best>=+b}
 const cur=c=>{const k=c=='fit'?save.fit:save[c];return k&&CAT[c][k]&&has(c,k)?k:DEF[c]};
 Object.assign(ITEMS,{bubble:{n:'Bubble blaster',w:1,wheel:1,d:['Floats bubbles that pop on fires','Bigger pop','Two bubbles','More damage','Three bubbles','Huge pop']},
@@ -1582,9 +1585,9 @@ let wheelA=0,spinning=0;
 function cdText(){const m=Math.max(0,864e5-(Date.now()-save.spinAt))/6e4|0;return(m/60|0)+'h '+(m%60)+'m'}
 setInterval(()=>{const e=box.querySelector('#cd');if(e){if(spinReady()&&!spinning)dailyScreen();else e.textContent=cdText()}},1000);
 function dailyScreen(prz=''){toMenu();if(wheelMode=='skin'&&save.skinSpins<1&&!prz)wheelMode='daily';const d=daily(),sk=wheelMode=='skin',r=sk?save.skinSpins>0:spinReady();
- show(`${topBar('Daily')}<div class="daily"><div class="dcol"><h3>Missions</h3><div class="miss">${d.m.map(m=>`<div class="${m.done?'done':''}"><b>${MISS[m.t][0](m.n)}</b><div class="lb"><i style="width:${Math.round(100*m.p/m.n)}%"></i></div><span>${m.done?'Done! +'+m.c+' coins':m.p+' of '+m.n+'<em>+'+m.c+' coins</em>'}</span></div>`).join('')}</div>
+ show(`${topBar('Daily')}<div class="daily"><div class="dcol"><div class="btns"><button class="go2" data-act="scores">My best scores</button></div><h3>Missions</h3><div class="miss">${d.m.map(m=>`<div class="${m.done?'done':''}"><b>${MISS[m.t][0](m.n)}</b><div class="lb"><i style="width:${Math.round(100*m.p/m.n)}%"></i></div><span>${m.done?'Done! +'+m.c+' coins':m.p+' of '+m.n+'<em>+'+m.c+' coins</em>'}</span></div>`).join('')}</div>
  <p class="dd">${d.b?'All 3 done today. Great work!':'Finish all 3 for a free spin.'}</p>
- ${punchHtml()}<div class="btns"><button data-act="scores">My best scores</button></div></div><div class="dcol"><div class="btns diff tabs"><button data-wmode="daily" class="${sk?'':'on'}">Prize wheel</button><button data-wmode="skin" class="${sk?'on':''}">Skin wheel (${save.skinSpins})</button></div><div class="wheelbox"><canvas id="wheel" width="600" height="600"></canvas></div><div id="prize">${prz}</div>
+ ${punchHtml()}</div><div class="dcol"><div class="btns diff tabs"><button data-wmode="daily" class="${sk?'':'on'}">Prize wheel</button><button data-wmode="skin" class="${sk?'on':''}">Skin wheel (${save.skinSpins})</button></div><div class="wheelbox"><canvas id="wheel" width="600" height="600"></canvas></div><div id="prize">${prz}</div>
  <div class="btns"><button class="go" data-act="spin" ${r?'':'disabled'}>${sk?(r?'Spin the skin wheel!':'Beat 5 bosses to earn a skin spin'):r?'Spin!':'Next free spin in <span id="cd">'+cdText()+'</span>'}</button>${sk?'':`<button data-act="buyspin" ${save.coins<SPIN_COST?'disabled':''}>Buy a spin: ${SPIN_COST}</button>`}</div>
  <p class="dd">${save.spins>0?`<b class="tag">${save.spins} extra spin${save.spins>1?'s':''}</b>`:'One free spin every day'}</p></div></div>`);
  drawWheel()}
@@ -1681,7 +1684,7 @@ function qrSvg(text){const M=QR(new TextEncoder().encode(text));if(!M)return'';c
  return`<svg class="qr" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR code with your save code"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
 let pend=null,dlNS=null;mute=!!save.mute;
 function settings(foc){toMenu();const on=v=>v?'<b class="on">ON</b>':'<b class="off">OFF</b>';
- show(`${topBar('Settings')}<div class="setl pmenu">${mrow('sfx',picon(mute?'soundoff':'sound'),'All sound',on(!mute))}${mrow('music',picon(save.music===0?'musicoff':'music'),'Music',on(save.music!==0))}${mrow('shake',picon('shake'),'Screen shake',on(save.shake!==0))}${HOLI?mrow('holi',picon('gift'),'Holiday theme',on(save.holi!==0)):''}</div>`);
+ show(`${topBar('Settings')}<div class="setl pmenu">${mrow('sfx',picon(mute?'soundoff':'sound'),'All sound',on(!mute))}${mrow('music',picon(save.music===0?'musicoff':'music'),'Music',on(save.music!==0))}${mrow('shake',picon('shake'),'Screen shake',on(save.shake!==0))}${HOLI||FESTK?mrow('holi',picon('gift'),'Holiday theme',on(save.holi!==0)):''}${mrow('about',picon('help'),'Privacy and credits')}</div>`);
  if(foc){const b=box.querySelector(foc);if(b)b.focus({preventScroll:true})}}try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{dlNS=d}).catch(()=>{})}catch(e){}
 const stepsHtml=s=>`<ol class="steps">${s.map(([p,x],i)=>`<li><img src="${p}" alt=""><b>${i+1}</b><span>${x}</span></li>`).join('')}</ol>`;
 const mePic=()=>pic('me'+fitOf()+skinOf(),hero(0)),chestPic=o=>pic('chestp'+o,chestS(o));
@@ -2047,7 +2050,7 @@ const heartS=()=>pixels('wheart',['.kk.kk.','kxxkxxk','kxixxxk','kxxxxxk','.kxxx
 function wackDie(e){const b=FOES[e.k],B=b.big;if(calm)return;
  if(B){bang(e.x,e.y-30,any(W_BIG),34,'#ffd23f');confetti(e.x,e.y,70,420);addFx({k:'ghost',x:e.x,y:e.y,vx:0,vy:-50,t:2.4,z:3,s:0});wsfx('slide')}
  else{if(e.k=='spot'){bang(e.x,e.y-26,any(W_BIG),20);confetti(e.x,e.y,16,220);addFx({k:'ghost',x:e.x,y:e.y,vx:0,vy:-60,t:1.5,z:1.8,s:1});wsfx('slide')}
-  else if(G.t>25&&clock-lastW>1.2&&Math.random()<.35){lastW=clock;bang(e.x,e.y-16,any(holi()&&Math.random()<.25?['HO HO HO!','JINGLE!','BRRR!']:W_SMALL),13)}
+  else if(G.t>25&&clock-lastW>1.2&&Math.random()<.35){lastW=clock;bang(e.x,e.y-16,any(fest()&&Math.random()<.25?FEST[fest()].w:holi()&&Math.random()<.25?['HO HO HO!','JINGLE!','BRRR!']:W_SMALL),13)}
   if(e.k!='spot'&&Math.random()<.25)addFx({k:'ghost',x:e.x,y:e.y,vx:R(20,-20),vy:-R(80,50),t:1,z:.8,s:R(6)})}}
 function wackSave(p){yay=.8;honk=1;if(calm)return;addFx({k:'flip',x:p.x,y:p.y,vx:R(60,-60),vy:-330,g:620,t:1.05,p:{an:p.an,c:p.c}});for(let i=0;i<9;i++)addFx({k:'heart',x:p.x+R(40,-40),y:p.y+R(10,-20),vx:R(30,-30),vy:-R(120,50),t:R(1.3,.7),s:R(6)});
  bang(p.x,p.y-60,any(['WOOHOO!','YAHOO!','YIPPEE!','WHEEE!','THANKS!']),22,'#7dffb8');confetti(p.x,p.y,24,240);wsfx('honk')}
@@ -2086,15 +2089,15 @@ const xpDrop=()=>pixels('d1',['..k..','.kck.','kcwck','kccck','.kkk.'],{c:'#5fd4
 function drawXp(){if(!xps.length||!G||G.dn)return;x.textAlign='left';x.lineJoin='round';x.font='12px "Press Start 2P",monospace';for(const q of xps){const u=1-q.t/.9,k=calm?1:u<.15?.5+u*4.7:1.2-Math.min(.2,(u-.15)*1),px=G.x+q.x,py=G.y-30-u*36;x.globalAlpha=Math.min(1,q.t*3);x.save();x.translate(px,py);x.scale(k,k);put(xpDrop(),-9,-5,.9,.9);x.lineWidth=5;x.strokeStyle=INK;x.fillStyle='#8fe4ff';x.strokeText('+'+q.n,1,1);x.fillText('+'+q.n,1,1);x.restore()}x.globalAlpha=1}
 // ---------- holidays: on by itself from December 1 to January 2, can be turned off in Settings ----------
 let HOLI=(d=>d.getMonth()==11||d.getMonth()==0&&d.getDate()<3)(new Date());
-const holi=()=>HOLI&&save.holi!==0,hatOn=o=>o=='santa'||o=='classic'&&holi(),BULB=['#ff4a5a','#ffd23f','#5fd0ff','#7dffb8'];
+const holi=()=>HOLI&&save.holi!==0,hatOn=o=>o=='santa'||o=='classic'&&holi(),BU=()=>fest()?FEST[fest()].c:BULB,BULB=['#ff4a5a','#ffd23f','#5fd0ff','#7dffb8'];
 const SANTA=['.....kkkkkk','....kHHHHHHkkk','...kHHHHHHHkwwk','...kHHVVVVHkwwk','..kwwwwwwwwwkk','..kwwwwwwwwwwk'];
 OUTFITS.santa={n:'Santa Suit',u:'holi',pal:{o:'#d9302b',O:'#a01f1c',l:'#ffffff',y:'#2f9a62',b:'#2a2a34',B:'#16161e'}};
-function holiGift(){holiSet();if(HOLI&&!save.own.includes('santa')){save.own.push('santa');save.nw=1;keep()}}
-const bulb=(a,b,i,s)=>rect(x,BULB[(i+(calm?0:clock*2|0))%4],a,b,s,s);
+function holiGift(){holiSet();festGift();if(HOLI&&!save.own.includes('santa')){save.own.push('santa');save.nw=1;keep()}}
+const bulb=(a,b,i,s)=>rect(x,BU()[(i+(calm?0:clock*2|0))%4],a,b,s,s);
 // snow lies on the ground, on roofs and on top of things. flakes fall to a spot on the ground, always behind whoever is standing there
 const HS=(k,f)=>spr['hs_'+k]||(spr['hs_'+k]=f());
 const pixMap=(src,f)=>{const c=canv(src.width,src.height),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0);const im=g.getImageData(0,0,c.width,c.height);f(im.data,c.width,c.height);g.putImageData(im,0,0);return c};
-function htile(k){return!holi()?tile(k):HS('t'+k,()=>pixMap(tile(k),(a,w,h)=>{for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4,r=a[i],g=a[i+1],b=a[i+2],l=(r+g+b)/3,green=g>r*1.15&&g>=b*.95,u=X/w*T,v=y/h*T;
+function htile(k){return fest()?festTile(k):!holi()?tile(k):HS('t'+k,()=>pixMap(tile(k),(a,w,h)=>{for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4,r=a[i],g=a[i+1],b=a[i+2],l=(r+g+b)/3,green=g>r*1.15&&g>=b*.95,u=X/w*T,v=y/h*T;
  const n=Math.sin(u*3+Math.sin(v*2)*1.5)+Math.sin(v*4+Math.sin(u*3)*1.3)+(hash(X,y)-.5)*.5;let m=green?.94:l>66&&l<175&&b>=r?.5+.3*(n>.3):hash(X>>1,y>>1)>.985?.5:0;if(!m)continue;
  const s=Math.min(1,l/130),R=132+s*74,Gn=156+s*66,B=202+s*46;a[i]=r+(R-r)*m;a[i+1]=g+(Gn-g)*m;a[i+2]=b+(B-b)*m}}))}
 // a white cap on the top edge of anything that stands outside
@@ -2104,31 +2107,31 @@ Object.assign(PROP,{
  xmas:[84,140,g=>{g.translate(0,6);PROP.pine[2](g);for(const[y,w]of[[26,30],[2,25],[-22,18]])line(g,'#ffd23f',3,-w,y-6,0,y+3,w,y-8);poly(g,'#ffd23f',0,-84,4,-75,13,-74,6,-68,9,-59,0,-64,-9,-59,-6,-68,-13,-74,-4,-75);for(const[a,c,d]of[[-28,'#d9302b','#fff'],[14,'#2f7de0','#ffd23f'],[-8,'#8f62e8','#7dffb8']]){rect(g,c,a,40,17,15);rect(g,d,a+7,40,3,15);rect(g,d,a,45,17,3)}}],
  snowman:[56,84,g=>{oval(g,0,22,20,17,'#eef5ff');oval(g,0,-2,15,13,'#eef5ff');oval(g,0,-20,11,10,'#fff');rect(g,'#2a2a3a',-11,-32,22,4);rect(g,'#2a2a3a',-7,-42,14,12);rect(g,'#d9302b',-7,-34,14,3);rect(g,'#2a2a3a',-5,-23,3,3);rect(g,'#2a2a3a',3,-23,3,3);poly(g,'#ff8a1f',0,-19,12,-16,0,-15);rect(g,'#d9302b',-12,-12,24,5);rect(g,'#d9302b',5,-9,6,14);rect(g,'#2a2a3a',-2,2,4,4);rect(g,'#2a2a3a',-2,16,4,4);line(g,'#6a4330',3,-14,0,-25,-12);line(g,'#6a4330',3,14,0,25,-10)}],
  cane:[36,64,g=>{const p=[-4,26,-4,-14,-1,-21,6,-22,11,-17,11,-9];line(g,'#fff',8,...p);g.save();g.beginPath();for(let i=-6;i<9;i+=2){g.moveTo(-20,i*7);g.lineTo(20,i*7-12);g.lineTo(20,i*7-5);g.lineTo(-20,i*7+7)}g.clip();line(g,'#e0302b',8,...p);g.restore();rect(g,'#2f9a62',-10,2,12,5)}]});
-const hprop=(k,out)=>!holi()?prop(k):k=='pine'?prop('snowpine'):k=='cone'?prop('cane'):out&&!/slick|xmas|snowman|barrel|wreck/.test(k)?cap(prop(k),k):prop(k);
+const hprop=(k,out)=>fest()?festProp(k):!holi()?prop(k):k=='pine'?prop('snowpine'):k=='cone'?prop('cane'):out&&!/slick|xmas|snowman|barrel|wreck/.test(k)?cap(prop(k),k):prop(k);
 const htruck=()=>holi()?cap(truckP(),'tr'+cur('paint'),4):truckP();
-function holiTruck(){if(!holi())return;for(let i=0;i<8;i++)bulb(-86+i*22,4+(i%2)*P,i,P*2);put(wreathS(),-66,-20,.75,.75)}
+function holiTruck(){if(fest())return festTruck();if(!holi())return;for(let i=0;i<8;i++)bulb(-86+i*22,4+(i%2)*P,i,P*2);put(wreathS(),-66,-20,.75,.75)}
 function holiTree(a,b,k){if(!holi())return;(k=='xmas'?[[-7,-32],[8,-26],[-14,-10],[2,-6],[14,2],[-22,12],[-5,16],[17,22],[-26,32],[6,34]]:[[-9,-14],[8,-8],[-15,8],[2,12],[16,16],[-20,30],[-3,32],[21,34]]).forEach(([u,v],i)=>bulb(a+u,b+v,i,P*1.6))}
 const wreathS=()=>sprite('wreath',40,42,g=>{g.strokeStyle='#2f8a52';g.lineWidth=8;g.beginPath();g.arc(0,-1,11,0,T);g.stroke();for(let i=0;i<7;i++)oval(g,Math.cos(i*.9)*11,Math.sin(i*.9)*11-1,2,2,'#ffd23f');poly(g,'#e0302b',-10,7,0,11,-10,17);poly(g,'#e0302b',10,7,0,11,10,17);rect(g,'#a01f1c',-2,9,4,5)});
 // little Santa hats: the fires and the people wear them too
 const hatS=()=>pixels('santahat',['......kkkk','....kkHHHHk','...kHHHHHHHk','..kHHHHHHVkwk','..kHHHHVVkwwwk','.kwwwwwwwwkwk.','.kwwwwwwwwk'],{H:'#e0302b',V:'#a01f1c'});
-function foeHat(e,s,cx,cy,dir,up,big){if(!holi()||isTB(e)||e.k=='spot'||e.k=='smoke'||!big&&hash(e.s*9|0,3)<.35)return;const r=FOES[e.k].r,k=big?r/13:.72+r/60;put(hatS(),cx+(big?0:dir*2),(big?cy-r*(e.k=='tree'?1.75:1.25)*up:cy-s.h*.36-6*k),dir*k,k*(big?up:1),big?0:Math.sin(clock*5+e.s)*(calm?0:.1))}
-const hat=(a,b,k=.8,f=1)=>{if(holi())put(hatS(),a,b,f*k,k)};
+function foeHat(e,s,cx,cy,dir,up,big){if(!holi()&&!fest()||isTB(e)||e.k=='spot'||e.k=='smoke'||!big&&hash(e.s*9|0,3)<.35)return;const r=FOES[e.k].r,k=big?r/13:.72+r/60;put((fest()?fhatS:hatS)(),cx+(big?0:dir*2),(big?cy-r*(e.k=='tree'?1.75:1.25)*up:cy-s.h*.36-6*k),dir*k,k*(big?up:1),big?0:Math.sin(clock*5+e.s)*(calm?0:.1))}
+const hat=(a,b,k=.8,f=1)=>{if(holi()||fest())put((fest()?fhatS:hatS)(),a,b,f*k,k)};
 const giftS=o=>sprite('gift'+o,44,40,g=>{rect(g,'#d9302b',-16,-6,32,22);rect(g,'#a01f1c',-16,10,32,6);if(o){rect(g,'#2a1c30',-14,-8,28,6);g.save();g.translate(-4,-14);g.rotate(-.35);rect(g,'#e84a44',-18,-4,34,8);rect(g,'#ffd23f',-3,-4,6,8);g.restore()}else{rect(g,'#e84a44',-18,-10,36,8);oval(g,-7,-13,7,4,'#ffd23f');oval(g,7,-13,7,4,'#ffd23f')}rect(g,'#ffd23f',-3,o?-6:-10,6,o?22:26);rect(g,'#ffd23f',-16,2,32,4)});
-const chestH=o=>holi()?giftS(o):chestS(o);
+const chestH=o=>fest()?festGiftS(o):holi()?giftS(o):chestS(o);
 // rooms: lights and garlands on the back wall, wreaths, frost on the windows
-function holiRooms(see){if(!holi())return;for(const r of G.map.rooms){if(r.i===undefined&&r.ty!='arena'||!r.seen||!see(r.x+r.w/2,r.y+30,r.w/2+60))continue;const n=r.w/24|0;
+function holiRooms(see){if(fest())return festRooms(see);if(!holi())return;for(const r of G.map.rooms){if(r.i===undefined&&r.ty!='arena'||!r.seen||!see(r.x+r.w/2,r.y+30,r.w/2+60))continue;const n=r.w/24|0;
  for(let i=1;i<n;i++){const a=r.x+i*24,b=r.y+20+Math.abs(Math.sin(i*Math.PI/5))*17;rect(x,'#1f6b45',a-12,b-3,24,7);rect(x,'#35a06a',a-12+(i%3)*6,b-5,7,5);bulb(a-3,b+3,i,P*2.4)}
  for(const u of[214,506])if(u<r.w){put(wreathS(),r.x+u,r.y+38,.95,.95)}
  if(r.i!==undefined)for(const u of[58,226]){rect(x,'#f4f9ff',r.x+u*P-2,r.y+18*P-7,18*P+4,8);rect(x,'#dcecff',r.x+u*P+2,r.y+8*P,8,8)}}}
-function holiProps(M){if(!holi())return M;M.rooms.forEach((r,k)=>{if(r.i!==undefined&&(k==M.start||k%2==0))M.props.push({k:'xmas',x:r.x+(k%4?72:650),y:r.y+526,f:1,id:'x'+k});if(r.ty=='arena')for(const u of[70,1130])M.props.push({k:'xmas',x:r.x+u,y:r.y+800,f:1,id:'xa'+u})});return M}
+function holiProps(M){if(fest())return festProps(M);if(!holi())return M;M.rooms.forEach((r,k)=>{if(r.i!==undefined&&(k==M.start||k%2==0))M.props.push({k:'xmas',x:r.x+(k%4?72:650),y:r.y+526,f:1,id:'x'+k});if(r.ty=='arena')for(const u of[70,1130])M.props.push({k:'xmas',x:r.x+u,y:r.y+800,f:1,id:'xa'+u})});return M}
 function snowFall(l,t,r,b){if(!holi()||LV().sea&&G.map&&G.fl)return;const S=105,c=calm?0:clock;for(let i=Math.floor(l/S)-1;i*S<r+S;i++)for(let j=Math.floor(t/S);j*S<b+S*2;j++)for(let q=0;q<2;q++){
  const h=hash(i*3+q,j),p=c*(.16+h*.12)+h*9,n=Math.floor(p),u=p-n,a=(i+hash(i+n*7,j+q*5))*S,d=(j+hash(j+n*5,i+q*9))*S,v=Math.min(1,u/.8);x.globalAlpha=u>.8?(1-u)*5:Math.min(1,u*8)*.95;rect(x,'#ffffff',Math.round((a+Math.sin(c*1.5+h*20)*10*(1-v))/P)*P,Math.round((d-(1-v)*190)/P)*P,h>.75?P*2:P,h>.75?P*2:P)}x.globalAlpha=1}
 function snow(w,h,n){for(let i=0;i<n;i++){const v=18+hash(i,31)*34,c=calm?0:clock,m=(q,z)=>((q%z)+z)%z;x.globalAlpha=.45+hash(i,34)*.5;rect(x,'#fff',m(hash(i,32)*w+Math.sin(c+i)*12,w)|0,m(hash(i,35)*h+c*v,h)|0,hash(i,33)>.75?2:1,hash(i,33)>.75?2:1)}x.globalAlpha=1}
 // the title: snow falls behind everyone, the street is white, lights along the top
-function holiTitle(w,h,gy,im){if(!holi())return;snow(w,gy+6,90);rect(x,'#c9dbf5',0,gy,w,h-gy);rect(x,'#f4f9ff',0,gy,w,4);for(let i=0;i<w/5+1;i++)rect(x,'#f4f9ff',i*5,gy-1-(hash(i,41)*3|0),5,3);for(let i=0;i<40;i++)rect(x,i%2?'#f4f9ff':'#a9c0e6',hash(i,51)*w|0,gy+6+hash(i,52)*(h-gy-7)|0,4+hash(i,53)*8|0,1);
+function holiTitle(w,h,gy,im){if(fest())return festTitle(w,h,gy,im);if(!holi())return;snow(w,gy+6,90);rect(x,'#c9dbf5',0,gy,w,h-gy);rect(x,'#f4f9ff',0,gy,w,4);for(let i=0;i<w/5+1;i++)rect(x,'#f4f9ff',i*5,gy-1-(hash(i,41)*3|0),5,3);for(let i=0;i<40;i++)rect(x,i%2?'#f4f9ff':'#a9c0e6',hash(i,51)*w|0,gy+6+hash(i,52)*(h-gy-7)|0,4+hash(i,53)*8|0,1);
  for(const[u,k]of[[.5,2],[.02,1.4]])im(prop('xmas'),w*u,gy+8,k*.8);im(prop('snowman'),w*.6,gy+12,1);
  for(let i=0;i<w/11+1;i++){const y=3+Math.abs(Math.sin(i*.55))*5|0;rect(x,'#1f6b45',i*11,y-1,11,2);bulb(i*11+4,y+1,i,2)}}
-function holiSet(){document.body.classList.toggle('holi',holi());MIX.menu=holi()?'jingle':'chill';MIX.bells=holi();blocks.clear()}
+function holiSet(){document.body.classList.toggle('holi',holi());{const f=FEST[fest()],b=document.body;b.classList.toggle('fest',!!f);if(f){b.style.setProperty('--fa',f.a);b.style.setProperty('--fb',f.b)}}MIX.menu=holi()?'jingle':'chill';MIX.bells=holi();blocks.clear()}
 // ---------- the next thing to save up for, so everybody knows how to get pets and outfits ----------
 function nextPrize(){if(save.st.wins%2){const q=STN.next();if(q)return q}const l=[];for(const c of['pet','fit','hs','paint'])for(const[k,o]of Object.entries(CAT[c]))if(o.c&&!has(c,k))l.push({c,k,o});if(!l.length)return null;
  const nopet=!Object.keys(PETS).some(k=>k!='none'&&has('pet',k)),p=nopet&&l.find(q=>q.c=='pet'&&q.k=='dog');return p||l.reduce((a,b)=>b.o.c<a.o.c?b:a)}
@@ -2449,7 +2452,7 @@ const tkGoal=()=>{const t=G.tk;return t.broke>0?'Dodge! The truck is ready in '+
 function tkObj(){const t=G.tk;if(t.broke>0)return null;if(!inT())return{x:t.x,y:t.y,lab:'tk',id:'tk',d:Math.hypot(t.x-G.x,t.y-G.y)};if(t.wat>tkWater()*.12)return null;const h=t.hy.reduce((a,b)=>Math.hypot(a.x-t.x,a.y-t.y)<Math.hypot(b.x-t.x,b.y-t.y)?a:b);return{x:h.x,y:h.y,lab:'hyd',id:'hyd',d:Math.hypot(h.x-t.x,h.y-t.y)}}
 // the camera pulls back while you drive
 // and leans toward the boss so both fit on the screen
-function tkCam(k){if(!G||!G.tk||G.home)return 0;const e=G.foes.find(isTB);if(!e)return 0;const m=k=='x'?170:135;return Math.max(-m,Math.min(m,(e[k]-G[k])*.45))}
+function tkCam(k){if(!G||G.home)return 0;if(!G.tk)return bossCam(k);const e=G.foes.find(isTB);if(!e)return 0;const m=k=='x'?170:135;return Math.max(-m,Math.min(m,(e[k]-G[k])*.45))}
 function tkZoom(dt){const w=Z0*(inT()&&mode!='over'?TKZ:1);Z=Math.abs(w-Z)<.004?w:Z+(w-Z)*Math.min(1,dt*4)}
 
 // ---------- two more truck bosses. beat one to open the next ----------
@@ -2552,6 +2555,81 @@ const pts=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,',');
 function scores(p='day'){toMenu();const m=monthPrize(),l=topOf(p);
  show(`${topBar('My best scores','daily')}<div class="btns diff tabs">${PER.map(([k,n])=>`<button data-per="${k}" class="${k==p?'on':''}">${n}</button>`).join('')}</div><div class="sco"><ol>${l.map((q,i)=>`<li class="${i?'':'one'}"><b>${i+1}</b><span>${(LEVELS[q[2]]||LEVELS[0]).n}</span><em>${pts(q[1])}</em></li>`).join('')||'<li class="none">Nothing here yet. Go play a mission!</li>'}</ol><div class="mop ${m.done?'done':''}"><h3>Prize of the month</h3><img src="${prizePic(m.p)}" alt=""><b>${prizeName(m.p)}</b><div class="lb"><i style="width:${Math.min(100,Math.round(100*m.sum/MGOAL))}%"></i></div><span>${m.done?'You won it! A new prize comes next month.':pts(m.sum)+' of '+pts(MGOAL)+' points this month'}</span></div></div>`)}
 box.addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(b){scores(b.dataset.per);const q=box.querySelector('[data-per].on');if(q)q.focus({preventScroll:true})}else if(e.target.closest('[data-act=scores]'))scores()});
+
+// ---------- more holidays: Valentine's Day, Easter, Fourth of July and Halloween. They come and go by themselves, like the winter one ----------
+const easter=y=>{const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,g=((8*b+13)/25)|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=((a+11*h+22*l)/451)|0,n=h+l-7*m+114;return new Date(y,(n/31|0)-1,n%31+1)};
+const festOf=d=>{const m=d.getMonth()+1,q=d.getDate(),e=Math.round((new Date(d.getFullYear(),d.getMonth(),q)-easter(d.getFullYear()))/864e5);return m==2&&q>=7&&q<=15?'val':e>=-10&&e<=1?'eas':m==6&&q>=28||m==7&&q<=6?'jul':m==10&&q>=10||m==11&&q==1?'hal':''};
+const FEST={
+ val:{t:"Happy Valentine's Day!",c:['#ff4f93','#ff9ac4','#ffffff','#e0304a'],a:'#ff4f93',b:'#ffd6e6',g:['#a8285a','#e0508a'],p:['teddy','hballoon'],gr:['#4a2350','#7a3a6e'],w:['SMOOCH!','AWWW!','XOXO!']},
+ eas:{t:'Happy Easter!',c:['#ff9ac4','#ffe066','#8fd4ff','#b8f08a'],a:'#8fd4ff',b:'#ffe9a8',g:['#3f9a4a','#7fd06a'],p:['egg','basket'],gr:['#2f7a3f','#5fb85a'],w:['HIPPITY HOP!','EGGCELLENT!','BOING!']},
+ jul:{t:'Happy Fourth of July!',c:['#e0302b','#ffffff','#3a6ff0','#ffd23f'],a:'#e0302b',b:'#ffffff',g:['#24408f','#e0302b'],p:['flagp','rocket'],gr:['#24305f','#3f5096'],w:['KABOOM!','WHEEE!','SPARKLE!']},
+ hal:{t:'Happy Halloween!',c:['#ff8a1f','#8f62e8','#ffd23f','#7dff6a'],a:'#ff8a1f',b:'#3a2060',g:['#3a2060','#ff8a1f'],p:['pumpkin','tomb'],gr:['#3a2440','#6a3f4a'],w:['BOO!','SPOOKY!','CACKLE!']}};
+let FESTK=festOf(new Date());
+const fest=()=>!HOLI&&save.holi!==0?FESTK:'';
+Object.assign(OUTFITS,{
+ sweet:{n:'Sweetheart',u:'fest:val',pal:{o:'#ff4f93',O:'#b82a62',l:'#ffffff',r:'#ff9ac4',R:'#d9608f',y:'#ffffff',b:'#8a2348',B:'#5f1530'}},
+ bunnyfit:{n:'Easter Bunny',u:'fest:eas',pal:{o:'#fff4fa',O:'#e0c4d6',l:'#ff9ac4',r:'#ffffff',R:'#e6d2e0',y:'#ff9ac4',b:'#ff9ac4',B:'#d9608f'}},
+ stars:{n:'Star Spangled',u:'fest:jul',pal:{o:'#2b4fc4',O:'#1a3286',l:'#ffffff',r:'#e0302b',R:'#a01f1c',y:'#ffffff',b:'#e0302b',B:'#a01f1c'}},
+ pumpsuit:{n:'Pumpkin Suit',u:'fest:hal',pal:{o:'#ff8a1f',O:'#b8560e',l:'#2a1838',r:'#3f8a3a',R:'#28602a',y:'#2a1838',b:'#2a1838',B:'#160c20'}},
+ legend:{n:'Living Legend',u:'chal:all',pal:{o:'#1b1430',O:'#0e0a1c',l:'#5fd4ff',r:'#ffd23f',R:'#c4920f',y:'#5fd4ff',b:'#ffd23f',B:'#c4920f'}}});
+const festFit=k=>Object.keys(OUTFITS).find(q=>OUTFITS[q].u=='fest:'+k);
+function festGift(){const k=fest(),q=k&&festFit(k);if(q&&!save.own.includes(q)){save.own.push(q);save.nw=1;keep()}}
+const HEART=(g,a,b,s,c)=>{oval(g,a-s*.48,b-s*.3,s*.55,s*.5,c);oval(g,a+s*.48,b-s*.3,s*.55,s*.5,c);poly(g,c,a-s,b-s*.1,a+s,b-s*.1,a,b+s*.95)};
+Object.assign(PROP,{
+ teddy:[60,72,g=>{for(const s of[-1,1]){oval(g,s*12,-24,6,6,'#a8683a');oval(g,s*12,-24,3,3,'#e0a878');oval(g,s*16,4,6,9,'#b87844');oval(g,s*10,22,9,7,'#a8683a')}oval(g,0,8,16,16,'#b87844');oval(g,0,-14,15,13,'#c48850');oval(g,0,-9,7,5,'#f0cfa0');rect(g,'#2a1a14',-7,-18,3,4);rect(g,'#2a1a14',4,-18,3,4);rect(g,'#2a1a14',-2,-12,4,3);HEART(g,0,8,10,'#ff4f93')}],
+ hballoon:[80,120,g=>{for(const[a,b,s,c]of[[-16,-20,15,'#e0304a'],[17,-28,15,'#ff9ac4'],[0,-40,16,'#ff4f93']]){line(g,'#e8e9f6',2,a,b+14,0,44);HEART(g,a,b,s,c);rect(g,'#ffffff',a-8,b-8,4,4)}rect(g,'#8f62e8',-8,42,16,10)}],
+ egg:[52,60,g=>{oval(g,0,2,18,23,'#5fb0f0');oval(g,-2,0,15,19,'#8fd4ff');for(const[y,c]of[[-8,'#ffe066'],[4,'#ff9ac4'],[15,'#b8f08a']])for(let i=-1.5;i<2;i++)rect(g,c,i*8-3,y+(i%2?2:-2),7,4);rect(g,'#ffffff',-9,-13,4,6)}],
+ basket:[78,76,g=>{g.strokeStyle='#8a5a2a';g.lineWidth=5;g.beginPath();g.arc(0,4,24,Math.PI,T);g.stroke();for(const[a,c]of[[-15,'#ff9ac4'],[0,'#ffe066'],[15,'#8fd4ff']])oval(g,a,2,9,11,c);rect(g,'#7fd06a',-27,4,54,5);poly(g,'#c48a48',-27,8,27,8,20,30,-20,30);for(let i=0;i<3;i++)rect(g,'#8a5a2a',-24+i*2,13+i*6,48-i*4,2)}],
+ flagp:[84,130,g=>{rect(g,'#c9d2e8',-26,-56,5,112);oval(g,-23,-58,5,5,'#ffd23f');for(let i=0;i<7;i++)rect(g,i%2?'#ffffff':'#e0302b',-21,-50+i*6,54,6);rect(g,'#24408f',-21,-50,24,24);for(let i=0;i<3;i++)for(let j=0;j<3;j++)rect(g,'#ffffff',-18+i*7,-47+j*7,3,3);rect(g,'#6c7698',-34,52,22,7)}],
+ rocket:[64,84,g=>{for(const[a,c]of[[-16,'#e0302b'],[0,'#ffffff'],[16,'#3a6ff0']]){rect(g,'#c49a5a',a-1,8,3,26);rect(g,c,a-6,-18,12,30);rect(g,'#ffd23f',a-6,-8,12,4);poly(g,'#ffd23f',a-8,-18,a+8,-18,a,-34)}rect(g,'#6b4028',-28,28,56,9)}],
+ pumpkin:[70,62,g=>{rect(g,'#3f8a3a',-3,-26,7,11);oval(g,-14,4,12,18,'#d9660e');oval(g,14,4,12,18,'#d9660e');oval(g,0,4,14,20,'#ff8a1f');poly(g,'#ffe066',-15,2,-5,2,-10,-8);poly(g,'#ffe066',5,2,15,2,10,-8);poly(g,'#ffe066',-15,8,15,8,8,17,3,13,-2,17,-7,13)}],
+ tomb:[62,70,g=>{oval(g,0,-8,20,20,'#8a92ac');rect(g,'#8a92ac',-20,-8,40,36);rect(g,'#6c7698',12,-8,8,36);rect(g,'#4a5168',-11,-10,20,4);rect(g,'#4a5168',-8,-1,14,4);rect(g,'#5f9a3c',-25,25,50,6);oval(g,-16,20,6,6,'#ff8a1f')}]});
+Object.assign(SOLID,{teddy:[[0,13]],hballoon:[[0,9]],egg:[[0,13]],basket:[[-10,13],[10,13]],flagp:[[-23,8]],rocket:[[-12,11],[12,11]],pumpkin:[[-8,14],[8,14]],tomb:[[-8,12],[8,12]]});
+// the ground: leaves, petals, flowers or confetti lie on it. nothing falls, so nothing covers the players
+const FS=(k,f)=>HS('f'+fest()+k,f),hexc=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function festTile(k){return FS('t'+k,()=>{const F=fest(),cs=FEST[F].c.map(hexc);return pixMap(tile(k),(a,w,h)=>{for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4,r=a[i],g=a[i+1],b=a[i+2],green=g>r*1.1&&g>=b*.95;
+ if(green&&F=='hal'){a[i]=Math.min(255,g*1.12);a[i+1]=g*.62;a[i+2]=b*.5}else if(green&&F=='eas'){a[i]=r*1.05;a[i+1]=Math.min(255,g*1.18);a[i+2]=b*.95}
+ const n=hash(X>>1,(y>>1)+7);if(n>(green?.978:.99)){const c=cs[(hash(X>>1,(y>>1)+91)*cs.length)|0],m=.85;a[i]+=(c[0]-a[i])*m;a[i+1]+=(c[1]-a[i+1])*m;a[i+2]+=(c[2]-a[i+2])*m}}})})}
+const leafy={hal:[1.25,.72,.35],eas:[1.75,.95,1.6],val:[1.7,.7,1.15]};
+function festProp(k){const F=fest(),m=leafy[F];if(k=='cone')return prop(FEST[F].p[0]);if(!m||!/^(tree|pine|bush)$/.test(k)||F!='hal'&&k!='tree')return prop(k);
+ const q=prop(k);return FS('p'+k,()=>({...q,c:pixMap(q.c,(a,w,h)=>{for(let i=0;i<w*h*4;i+=4){const g=a[i+1];if(a[i+3]>99&&g>a[i]*1.05&&g>a[i+2]*.8){a[i]=Math.min(255,g*m[0]);a[i+1]=g*m[1];a[i+2]=Math.min(255,g*m[2])}}})}))}
+// little hats for the fires and the people
+const FHAT={val:[['.kk.kk.....','kaakaak....','kaaaaak....','.kaaak.....','..kak......','...k.......','kkkkkkkkk..'],{a:'#ff4f93'}],
+ eas:[['.kkk...kkk.','.kwk...kwk.','.kpk...kpk.','.kpk...kpk.','.kwk...kwk.','.kwwkkkwwk.','..kwwwwwk..'],{p:'#ff9ac4'}],
+ jul:[['...kkkkkk..','...krwrwk..','...krwrwk..','...krwrwk..','...kbbbbk..','.kkbwbwbkk.','.kwwwwwwwk.'],{r:'#e0302b',b:'#24408f'}],
+ hal:[['......kk...','.....kvk...','....kvvk...','...kvvvvk..','...koooook.','.kkvvvvvvkk','kvvvvvvvvvk'],{v:'#4a2a7a',o:'#ff8a1f'}]};
+const fhatS=()=>{const[a,c]=FHAT[fest()];return pixels('fhat'+fest(),a,{w:'#ffffff',...c})};
+const festMark=()=>FS('mk',()=>sprite('fmk'+fest(),42,42,g=>{const F=fest();if(F=='val')HEART(g,0,2,15,'#ff4f93');else if(F=='eas'){g.scale(.7,.7);PROP.egg[2](g)}else if(F=='jul'){g.fillStyle='#ffd23f';g.beginPath();for(let i=0;i<10;i++){const r=i%2?7:17,a=i*Math.PI/5-Math.PI/2;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill()}else{g.scale(.62,.62);PROP.pumpkin[2](g)}}));
+const festGiftS=o=>FS('g'+o,()=>{const q=giftS(o),c=[hexc(FEST[fest()].a),hexc(FEST[fest()].b)];return{...q,c:pixMap(q.c,(a,w,h)=>{for(let i=0;i<w*h*4;i+=4){if(a[i+3]<99)continue;const red=a[i]>120&&a[i+1]<95,yel=a[i]>180&&a[i+1]>150&&a[i+2]<120;if(red||yel){const k=red?c[0]:c[1],l=red?a[i]/232:1;a[i]=k[0]*l;a[i+1]=k[1]*l;a[i+2]=k[2]*l}}})}});
+function festRooms(see){const F=FEST[fest()];for(const r of G.map.rooms){if(r.i===undefined&&r.ty!='arena'||!r.seen||!see(r.x+r.w/2,r.y+30,r.w/2+60))continue;const n=r.w/24|0;
+ for(let i=1;i<n;i++){const a=r.x+i*24,b=r.y+20+Math.abs(Math.sin(i*Math.PI/5))*17;rect(x,F.g[0],a-12,b-3,24,6);poly(x,F.c[i%4],a-8,b+2,a+8,b+2,a,b+17)}
+ for(const u of[214,506])if(u<r.w)put(festMark(),r.x+u,r.y+38,1,1)}}
+function festProps(M){const p=FEST[fest()].p;M.rooms.forEach((r,k)=>{if(r.i!==undefined&&(k==M.start||k%2==0))M.props.push({k:p[k%4?0:1],x:r.x+(k%4?72:650),y:r.y+526,f:1,id:'x'+k});if(r.ty=='arena')for(const u of[70,1130])M.props.push({k:p[1],x:r.x+u,y:r.y+800,f:1,id:'xa'+u})});return M}
+function festTruck(){for(let i=0;i<8;i++)bulb(-86+i*22,4+(i%2)*P,i,P*2);put(festMark(),-66,-20,.8,.8)}
+function festTitle(w,h,gy,im){const F=fest(),q=FEST[F],c=calm?0:clock;
+ if(F=='hal'){oval(x,w*.53,h*.2,15,15,'#ffe9b0');oval(x,w*.53+5,h*.2-3,3,3,'#e6c98a');for(let i=0;i<7;i++){const a=(hash(i,61)*w+c*(9+i*2))%(w+30)-15,b=h*(.12+hash(i,62)*.3)+Math.sin(c*2+i)*4,u=(c*7+i|0)%2?2:-2;rect(x,'#160c20',a-1,b,3,2);rect(x,'#160c20',a-6,b-u,5,2);rect(x,'#160c20',a+2,b-u,5,2)}}
+ if(F=='jul')for(let i=0;i<5;i++){const t=calm?.6:(c*.45+i*.37)%1,n=Math.floor(c*.45+i*.37),a=w*(.06+hash(i,n+3)*.88),b=h*(.08+hash(i,n+9)*.26),r=t*24;x.globalAlpha=Math.min(1,(1-t)*1.6);for(let k=0;k<14;k++){const g=k*T/14;for(const m of[1,.62])rect(x,q.c[(i+(m<1?1:0))%4],a+Math.cos(g)*r*m|0,b+Math.sin(g)*r*m+t*t*6|0,2,2)}x.globalAlpha=1}
+ if(F=='val')for(let i=0;i<14;i++){const b=gy-((hash(i,71)*gy+c*(7+hash(i,72)*8))%gy);x.globalAlpha=.75*Math.min(1,b/30);HEART(x,hash(i,73)*w+Math.sin(c+i)*5|0,b|0,3+hash(i,74)*3,q.c[i%2])}x.globalAlpha=1;
+ rect(x,q.gr[0],0,gy,w,h-gy);rect(x,q.gr[1],0,gy,w,3);for(let i=0;i<60;i++)rect(x,q.c[i%4],hash(i,51)*w|0,gy+5+hash(i,52)*(h-gy-7)|0,2,2);
+ im(prop(q.p[1]),w*.5,gy+10,1);im(prop(q.p[0]),w*.6,gy+13,1);im(prop(q.p[0]),w*.02,gy+10,1);
+ for(let i=0;i<w/11+1;i++){const y=3+Math.abs(Math.sin(i*.55))*5|0;rect(x,q.g[0],i*11,y-1,11,2);poly(x,q.c[i%4],i*11+1,y+1,i*11+9,y+1,i*11+5,y+9)}}
+// ---------- challenges: a harder twist on each mission you have already beaten ----------
+const CHAL={0:'dark',9:'quick',1:'fast',10:'dark',2:'giant',3:'balloon',4:'balloon',5:'fast',6:'fast'},CHCO=150,twOf=k=>WEEKLY.find(w=>w[0]==k)||WEEKLY[0];let CHN=0;
+const chN=()=>(save.chal||[]).length,chOpen=i=>(save.stars[LEVELS[i].id]||0)>0;
+const chalCard=()=>CO.on?'':`<button data-act="chal" class="week chc"><img src="${scene('city')}" alt=""><b>Challenges</b><em>${chN()} of ${Object.keys(CHAL).length} done</em></button>`;
+function chal(){toMenu();const all=ORDER.filter(i=>CHAL[i]),done=save.chal||[],left=all.length-chN();
+ show(`${topBar('Challenges','calls')}<p class="dd">${left?`Beat a mission to open its challenge. Each one pays ${CHCO} coins. Do all ${all.length} for a secret outfit!`:'You did them all. You are a living legend!'}</p><div class="cards calls chl">${all.map(i=>{const L=LEVELS[i],o=chOpen(i),w=twOf(CHAL[i]),d=done.includes(L.id);return`<button data-chal="${i}" class="${d?'chd':''}" ${o?'':'disabled'}><img src="${scene(L.id)}" alt=""><b>${w[1]}</b><span>${o?w[2]:'Beat '+L.n+' to open this'}</span><em>${d?'Done!':o?'+'+CHCO+' coins':'Locked'}</em></button>`}).join('')}</div>`)}
+const startChal=i=>{CHN=1;start(i,1,CHAL[i])};
+function chalWin(){const id=LV().id;save.chal=save.chal||[];if(save.chal.includes(id))return;save.chal.push(id);save.coins+=CHCO;G.news.push([medal('ch','#ff8a1f',1),'Challenge done!','+'+CHCO+' coins']);
+ if(chN()>=Object.keys(CHAL).length&&!save.own.includes('legend')){save.own.push('legend');save.spins+=3;save.nw=1;G.news.push([fitPic('legend',skinOf()),'New outfit: Living Legend','You beat every challenge! 3 free spins too.'])}}
+// ---------- privacy and credits, in plain words ----------
+const NET=0;
+function about(){toMenu();show(`${topBar('Privacy and credits','settings')}<div class="abt"><h3>For grown-ups</h3><p>The game does not ask for a name, an email or a location. There are no accounts and no chat.</p><p>Coins, levels and scores are saved on this device only. Delete the game and they are gone.</p>${NET?'<p>If you pick Play with a friend, an outside matching service helps the two games connect. Like any connection, it can see your internet address. Nothing is sent if you do not use it.</p>':''}<h3>Fire safety</h3><p>This is a silly game, not training. In a real fire get out, stay out and call 911 or your local emergency number.</p><h3>Letters</h3><p>Press Start 2P by CodeMan38 and VT323 by Peter Hull, used under the SIL Open Font License 1.1.</p></div>`)}
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.chal)startChal(+b.dataset.chal);else if(b.dataset.act=='chal')chal();else if(b.dataset.act=='about')about()});
+// ---------- during a boss fight the job line goes away once you have read it, and the camera leans toward the boss ----------
+let gd={t:'',at:0};
+function goalDim(){if(!G||G.home||!G.foes.some(big)||G.tk&&!inT())return 0;const t=$('#goal').textContent;if(t!=gd.t||clock<gd.at)gd={t,at:clock};return clock-gd.at>6}
+function bossCam(k){const e=G.foes.find(big);if(!e||G.tr||Math.hypot(e.x-G.x,e.y-G.y)>620)return 0;const m=k=='x'?60:85;return Math.max(-m,Math.min(m,(e[k]-G[k])*.3))}
 
 // ---------- co-op: play together with a code ----------
 // The host's game is the real one. The friend sends what they press and gets about 20 pictures of the world a second.
