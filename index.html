@@ -224,6 +224,7 @@ body{font-size:24px}#hp{height:28px;width:min(210px,25vw)}#hp b{font-size:23px;l
 .stcards{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.stcards button{padding:10px 8px 8px;min-height:0;display:flex;flex-direction:column;align-items:center;opacity:1}.stcards img{height:62px;width:auto;max-width:92%;object-fit:contain;image-rendering:pixelated;margin:0 0 6px}.stcards b{font-size:12px}.stcards em{margin-top:auto;width:100%;padding:4px 0;font-size:19px;line-height:1.05;color:#fff}.stcards .grn em{background:#1f8a4f}.stcards .pur em{background:#8f4fd0}.stcards .blu em{background:#2f6fc0}.stcards .own em{background:#4a4470}.stcards .poor em{background:#5a3a4a}
 .hh{display:block;font:italic 24px/1.3 VT323,monospace;color:#fff;text-shadow:2px 2px 0 var(--dk);margin-top:6px}.also{display:inline-flex;align-items:center;gap:6px}.also img{width:30px;height:30px}
 .cards.tku{grid-template-columns:repeat(5,1fr)}.cards.tkb{grid-template-columns:repeat(3,1fr)}.cards.tkb img{width:110px;height:110px}.cards img.lk{filter:brightness(0) opacity(.55)}.scl{margin:6px 0}.scl b{color:var(--yel);font:18px var(--px);margin:0 10px}.sco{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;text-align:left;width:min(820px,100%);margin:8px auto}.sco ol{list-style:none;margin:0;padding:0}.sco li{display:flex;gap:12px;align-items:center;background:#2a2052;margin:0 0 6px;padding:8px 14px;font-size:24px}.sco li b{font:14px var(--px);width:20px}.sco li span{flex:1}.sco li em{font:14px var(--px);color:var(--yel)}.sco li.one{background:#5a4a12}.mop{background:#2a2052;padding:10px 14px;text-align:center}.mop h3{margin:0 0 6px}.mop img{width:72px;height:72px;object-fit:contain}.mop b{display:block;font:13px/1.5 var(--px)}.mop span{font-size:21px}.mop.done{background:#1f6b45}.nextp{display:flex;align-items:center;gap:14px;width:min(560px,100%);margin:8px auto;padding:8px 14px;background:#2a2052;text-align:left;font-size:20px}.nextp.can{background:#1f6b45}.nextp img{width:52px;height:52px;object-fit:contain}.nextp span{flex:1}.nextp b{display:block;font:12px/1.5 var(--px);color:var(--yel)}.nbar{display:block;height:10px;background:#0b0820;margin:3px 0}.nbar i{display:block;height:100%;background:#ffd23f}
+@media(pointer:coarse) and (min-width:1000px) and (min-height:700px){#stui button,.stt,.sttip{font-size:28px}#stui button{min-height:54px;padding:6px 16px}#stui .stfix,.stfix b{font-size:27px}#stui .stfix{padding:9px 14px}.stpan{zoom:1.35}.stpan button{zoom:1}}
 .how3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px auto;max-width:900px}.how3>*{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#221d4a;text-align:left;font-size:20px;line-height:1.05}.how3 img{width:34px;height:34px;object-fit:contain}.how3 b{display:block;font:11px/1.6 var(--px);color:var(--yel)}
 /* silly menus: things bounce, pop and wiggle */
 @keyframes popin{0%{transform:scale(.3) rotate(-14deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none}}@keyframes wig{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.12)}}@keyframes slidein{0%{transform:translateX(60px);opacity:0}70%{transform:translateX(-8px);opacity:1}100%{transform:none}}@keyframes gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06) rotate(-1deg)}}@keyframes jig{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-1.5deg)}75%{transform:translateY(-3px) rotate(1.5deg)}}
@@ -487,7 +488,7 @@ function weapons(dt){
   for(let i=0;i<n;i++){const a=G.ang+i*T/n,ax=G.x+Math.cos(a)*r,ay=G.y+Math.sin(a)*r;
    for(const e of G.foes)if(e.ax<=0&&Math.hypot(e.x-ax,e.y-ay)<FOES[e.k].r+15){e.ax=.4;hurt(e,d,Math.cos(a)*9,Math.sin(a)*9)}}}
  if((L=lv('balloon'))&&ready('balloon',2.1,dt)){
-  for(let i=0,n=L>4?3:L>2?2:1;i<n;i++){const a=A+(i-(n-1)/2)*.45,q=R(300,200),e={x:G.x+Math.cos(a)*q,y:G.y+Math.sin(a)*q};G.lobs.push({x0:G.x,y0:G.y,x:e.x,y:e.y,t:0,r:L>5?115:L>1?82:62,d:L>3?38:24})}}
+  for(let i=0,n=L>4?3:L>2?2:1;i<n;i++){const a=A+(i-(n-1)/2)*.45,q=lobD(a),e={x:G.x+Math.cos(a)*q,y:G.y+Math.sin(a)*q};G.lobs.push({x0:G.x,y0:G.y,x:e.x,y:e.y,t:0,r:L>5?115:L>1?82:62,d:L>3?38:24})}}
  if((L=lv('foam'))&&ready('foam',.45,dt)){
   const r=foamR(),d=[0,4,4,8,8,13,16][L];
   for(const e of G.foes)if(Math.hypot(e.x-G.x,e.y-G.y)<r+FOES[e.k].r){hurt(e,d);e.slow=.6}}
@@ -497,6 +498,8 @@ function weapons(dt){
   if(h.c<=0){h.c=.5;h.a+=.35;const n=L>4?10:L>1?8:6;for(let i=0;i<n;i++)shoot(h.x,h.y-10,h.a+i*T/n,L>3?18:11,2,300)}}
  G.hyd=G.hyd.filter(h=>h.t>0);moreW(dt,A)}
 // ---------- boss attacks ----------
+// a balloon lands on the closest fire on that side, so it never flies over the one next to you
+const lobD=a=>{let d=320;for(const e of G.foes){const u=Math.hypot(e.x-G.x,e.y-G.y);if(u<d&&Math.cos(Math.atan2(e.y-G.y,e.x-G.x)-a)>.8)d=u}return d<320?d:R(300,200)};
 const zone=(k,px,py,r,w,t,d)=>{const z={k,x:px,y:py,r,w,m:w,t,d};if(G.map&&!open(px,py))return;G.zones.push(z)};
 const spit=(e,a,s)=>G.eshots.push({x:e.x+Math.cos(a)*20,y:e.y+Math.sin(a)*20,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:5,b:e.k=='gas'?1:e.k=='paper'?2:0});
 const fan=(e,n,w,s)=>{const a=Math.atan2(G.y-e.y,G.x-e.x);for(let i=0;i<n;i++)spit(e,a+(i-(n-1)/2)*w,s)},ringS=(e,n,s)=>{for(let i=0;i<n;i++)spit(e,(i+(e.n%2)*.5)/n*T,s)};
@@ -1534,7 +1537,7 @@ const startWeek=()=>start(wkLv(),1,wk()[0]);
 
 // ---------- each mission ----------
 function startMore(){G.vol=[];G.volMiss=0;G.tk=null;G.petk=cur('pet');if(G.petk=='beaver'){const b=15+5*pt('beaver','bud');G.max+=b;G.hp+=b}G.hsc=STREAMS[cur('hs')].col;G.cb=0;G.cbt=0;G.ch=[];G.bub=[];G.pet=null;
- if(G.tw=='balloon'){G.it={balloon:2};if(GEAR[save.start]&&save.own.includes(save.start)&&save.start!='balloon')G.it[save.start]=1}
+ if(G.tw=='balloon'){G.it={balloon:3};if(GEAR[save.start]&&save.own.includes(save.start)&&save.start!='balloon')G.it[save.start]=1}
  if(G.tw=='quick'){G.max=Math.round(G.max/2);G.hp=G.max}}
 function onKill(e,b){bookSee(e.k);prog('fires');if(b.big){dropStar(e.x,e.y,10,8);punchBoss()}else if(e.k=='spot')dropStar(e.x,e.y,10);else if(Math.random()<.2)dropStar(e.x,e.y,2);if(b.big){sfx('win');prog('boss')}else{combo();if(clock-popT>.06){popT=clock;sfx('pop')}}}
 function combo(){G.cb++;G.cbt=1.8;if(G.cb%15==0){const loud=[1,3,6].includes(G.cb/15)||G.cb%150==0;if(CO.cur!=2&&loud)shout(CHEERS[Math.min(6,G.cb/15-1)]);const n=G.cb/15,c=5*n;G.coins+=c;save.st.streaks++;prog('streak');if(loud)say('Hot streak x'+n+'! +'+c+' coins');sfx('streak');addFx({k:'ring',x:G.x,y:G.y,t:.5,r:120,c:'#ff7a1f'});medals()}}
