@@ -4007,13 +4007,13 @@ const FIT=(()=>{let pg=0,zs=null,key='',nav=null,pages=null,units=null,kids=null
   if(nav)nav.remove();nav=pages=zs=null;ov.classList.remove('paged','scr');box.style.zoom='';Q('.pgh').forEach(e=>e.classList.remove('pgh'));
   if(!box.querySelector('#stnc')){ov.classList.add('msr');const on=box.querySelector('.tabs .on'),k=mode+(box.querySelector('h1,h2')||{}).textContent+(on?on.textContent:'');if(k!=key){key=k;pg=0}
    const small=innerHeight<560,news=mode=='over'&&box.querySelector('.news');
-   if(box.querySelector('.calls'))ov.classList.add('scr');
+   if(box.querySelector('.calls:not(.chl)'))ov.classList.add('scr');
    else if(news){const h=news.previousElementSibling,hd=h&&h.tagName=='H3'?h:null;kids=[...box.children];if(!zoomTo(84)){bar();
      // tight screen: the goal box and level bar move to the second page before anything gets small
      const ex=kids.filter(e=>e.matches('.lvbar,.near,[data-near]')||e.tagName=='BUTTON'&&/Tap here/.test(e.textContent));let mv=[];const main=()=>{units=[...mv,...(hd?[hd]:[]),...news.children];units.forEach(u=>hide(u,1));hide(news,1)};
      main();let z=zoomTo(80);if(!z&&ex.length){mv=ex;main();z=zoomTo(56)}else if(!z)z=zoomTo(56);z=z||56;
      box.style.zoom=.92;const P=pack(0,1);pages=[[0,0,0],...P];zs=[z/100,...P.map(()=>.92)];paint()}}
-   else if(box.querySelector('[data-tab]')){kids=[...box.children].filter(e=>!e.matches('.top,.tabs,.adbox'));if(!zoomTo(84)){units=kids.flatMap(e=>e.matches('.cards,.badges,.tree')?[...e.children]:[e]);bar();box.style.zoom=small?.8:1;pages=pack(0,0);paint();if(pages.length<2){nav.remove();nav=pages=null;ov.classList.remove('paged')}}}
+   else if(box.querySelector('[data-tab],.chl')){kids=[...box.children].filter(e=>!e.matches('.top,.tabs,.adbox'+(box.querySelector('.chl')?',.dd':'')));if(!zoomTo(84)){units=kids.flatMap(e=>e.matches('.cards,.badges,.tree')?[...e.children]:[e]);bar();box.style.zoom=small?.8:1;pages=pack(0,0);paint();if(pages.length<2){nav.remove();nav=pages=null;ov.classList.remove('paged')}}}
    else if(!zoomTo(box.querySelector('.sco')?72:52)){box.style.zoom=box.querySelector('.sco')?.8:.6;ov.classList.add('scr')}
    ov.classList.remove('msr')}
   busy=0}
