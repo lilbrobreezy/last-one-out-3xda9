@@ -165,7 +165,7 @@ details.more{max-width:620px;margin:6px auto}details.more summary{cursor:pointer
 .tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;max-width:760px;margin:0 auto}.tree>div{background:#221d4a;border:3px solid #3b3470;padding:12px;display:grid;gap:6px;justify-items:center;text-align:center}.tree b{font:12px "Press Start 2P",monospace;color:var(--yel)}.tree span{font-size:18px;color:#c9c3e4}.nodes{display:flex;gap:8px}.nodes i{width:22px;height:22px;border:3px solid #ffd23f;background:#16122e}.nodes i.on{background:#ffd23f}
 #petbtn{position:absolute;right:16px;bottom:84px;width:78px;height:78px;display:none;pointer-events:auto;padding:0;border:4px solid #3b3470;background:#221d4a;overflow:hidden;cursor:pointer}#petbtn img{width:64px;image-rendering:pixelated;position:relative;z-index:1}#petbtn i{position:absolute;left:0;right:0;bottom:0;background:#000b;z-index:2}#petbtn span{position:absolute;right:3px;bottom:2px;z-index:3;font:11px "Press Start 2P",monospace;color:#fff;text-shadow:2px 2px 0 #000}#petbtn.ready{border-color:var(--yel);box-shadow:0 0 0 3px #ff8a1f}
 .punch{max-width:520px;margin:8px auto;background:#221d4a;border:3px dashed #ff4f93;padding:10px;text-align:center}.punch b{font:12px "Press Start 2P",monospace;color:#ff8dbb}.punch div{display:flex;gap:10px;justify-content:center;margin:8px}.punch i{width:30px;height:30px;border-radius:50%;border:3px solid #ff8dbb;background:#3a2f66}.punch i.on{background:#0b0920;box-shadow:inset 0 0 0 4px #ff4f93}.punch span{font-size:18px;color:#c9c3e4}
-#compass{position:absolute;left:-20px;top:-20px;width:40px;height:40px;opacity:.92;display:none;pointer-events:none;will-change:transform}#compass img{width:40px;height:40px;image-rendering:auto}
+#compass{position:absolute;left:-20px;top:-20px;width:40px;height:40px;opacity:.92;display:none;pointer-events:none;will-change:transform;z-index:3}#compass img{width:40px;height:40px;image-rendering:auto}
 .cards button.rRare{border-color:#3fb4ff}.cards button.rEpic{border-color:#b36bff}.cards button.rLegendary{border-color:#ffd23f;box-shadow:0 0 0 3px #ff8a1f,0 0 18px #ffd23f88}.cards .rar{display:block;font:9px "Press Start 2P",monospace;font-style:normal;margin-top:6px;color:#c9c3e4}.cards .rRare .rar{color:#7fd0ff}.cards .rEpic .rar{color:#d0a0ff}.cards .rLegendary .rar{color:#ffd23f}.cards .pw{font-style:normal;color:#9ff0c0}
 .news.bigwin>div{border-color:#ffd23f;animation:bigwin .5s steps(2) 6;box-shadow:0 0 0 4px #ff8a1f,0 0 30px #ffd23f}.news.bigwin b{color:#ffd23f}@keyframes bigwin{50%{background:#5a3a10;box-shadow:0 0 0 4px #fff,0 0 50px #ffd23f}}
 .week em{color:var(--water)}.twist{color:var(--water)}
@@ -179,7 +179,8 @@ button:disabled{filter:none;opacity:.78}
 .stars i{background:#1a1440;box-shadow:inset 0 0 0 2px #5a4a94}.stars .on{box-shadow:none}
 .news{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));max-width:860px;gap:8px}.news div{grid-template-columns:44px 1fr;padding:6px 12px}.news img{width:40px;height:40px}.news b{font-size:11px}.news span{font-size:18px;line-height:1}
 #coach{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));display:none;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;background:#fff6e6;color:var(--dk);border:4px solid var(--dk);box-shadow:0 0 0 4px var(--yel);padding:12px 16px}#coach.good{box-shadow:0 0 0 4px #7dd65a}#coach img{width:60px;height:74px;object-fit:contain}#coach h4{font:12px var(--px);margin:0 0 6px;color:#8f1524}#coach p{margin:0;font-size:26px;line-height:1.05}#coach p b{color:#c42a18;font-weight:400}#coach p .good{color:#1f7a34;font:18px var(--px)}#coach .dots{display:flex;gap:6px;margin-top:9px}#coach .dots i{width:20px;height:8px;background:#d9cbb4}#coach .dots .on{background:#3fae4a}#coach .dots .now{background:#e0401e}#coach button{pointer-events:auto;font-size:20px;min-height:44px;padding:6px 14px}
-#hud.tr #tip,#hud.tr #goal,#hud.tr #sv,#hud.tr #combo{display:none!important}#hud.tr #petbtn{bottom:170px}
+#hud.hold>*{visibility:hidden}#hud.hold #coach{background:none;border:0;box-shadow:none;width:auto;padding:0;grid-template-columns:auto}#hud.hold #coach>*{display:none}#hud.hold #coach button{display:block;visibility:visible}
+#hud.tr #tip,#hud.tr #goal,#hud.tr .st,#hud.tr #combo{display:none!important}#hud.tr #petbtn{bottom:170px}
 .tr3 li{grid-template-columns:64px 1fr}.tr3 b{font-size:14px}
 .stats .bad{color:#ff6a6a}
 .code{font:clamp(34px,9vw,64px)/1 var(--px);letter-spacing:.12em;color:var(--yel);margin:22px 0;user-select:text;-webkit-user-select:text}#cocode{font:34px var(--px);text-transform:uppercase;text-align:center;width:min(340px,100%);padding:14px;background:#0b0820;color:var(--yel);border:4px solid #4f4191;letter-spacing:.12em;user-select:text;-webkit-user-select:text}.wait{color:var(--water);font-size:28px}
@@ -1984,14 +1985,19 @@ function guidePath(o){const p=[{x:G.x,y:G.y+16}];if(G.map){let at={x:G.x,y:G.y};
 function pathAt(p,d){let i=1,L=0;for(;i<p.length;i++){L=Math.hypot(p[i].x-p[i-1].x,p[i].y-p[i-1].y);if(d<=L||i==p.length-1)break;d-=L}const a=p[i-1],b=p[i],u=L?Math.min(1,d/L):0;return{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u}}
 const pathLen=p=>{let t=0;for(let i=1;i<p.length;i++)t+=Math.hypot(p[i].x-p[i-1].x,p[i].y-p[i-1].y);return t};
 const arrowS=()=>pixels('guide',['.....k.....','....kyk....','...kyyyk...','..kyyyyyk..','.kyyyyyyyk.','kyyyyyyyyyk','kkkkyyykkkk','...kyyyk...','...kyyyk...','...kyyyk...','...kkkkk...'],{});
-let ga=0,gt=0,gtop=100,gtopT=-9;
+let ga=0,gt=0,gtop=100,gtopT=-9,gr=0,gbox=[];
+// text on the screen never covers the arrow: these are the boxes it has to stop in front of
+const GTEXT=['#coach','#tip','#goal','#row','#slots','#petbtn'];
+function textBoxes(){return GTEXT.map(q=>{const e=$(q);if(!e)return 0;const s=getComputedStyle(e);if(s.display=='none'||s.visibility=='hidden')return 0;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&[r.left-27,r.top-27,r.right+27,r.bottom+27]}).filter(Boolean)}
+// how far you can go from a,b in direction u,v before touching box q
+function boxHit(q,a,b,u,v){let n=-1e9,f=1e9;for(const[p,d,l,h]of[[a,u,q[0],q[2]],[b,v,q[1],q[3]]]){if(Math.abs(d)<1e-6){if(p<l||p>h)return 1e9;continue}const i=(l-p)/d,j=(h-p)/d;n=Math.max(n,Math.min(i,j));f=Math.min(f,Math.max(i,j))}return n<=f&&n>0?n:1e9}
 function compassHud(){const c=$('#compass');if(!c)return;const o=mode=='play'&&objective();if(!o||o.d<(o.lab=='drop'?40:o.lab=='home'?120:o.lab=='stairs'||o.lab=='room'?70:170)){c.style.display='none';c.dataset.lab='';return}
  const gp=guidePath(o),n=pathAt(gp,Math.min(o.d,150)),a=Math.atan2(n.y-G.y-16,n.x-G.x),dt=Math.max(0,Math.min(.05,clock-gt));gt=clock;
  if(c.style.display!='block')ga=a;else ga+=Math.atan2(Math.sin(a-ga),Math.cos(a-ga))*(1-Math.exp(-dt*7));
  // it slides along the edge of the screen, out of the way. once the target is in view it waits right next to it
- if(clock-gtopT>.5||clock<gtopT){gtopT=clock;gtop=Math.max(70,($('#goal').getBoundingClientRect().bottom||0)+30)}
+ if(clock-gtopT>.25||c.style.display!='block'||clock<gtopT){gtopT=clock;gtop=Math.max(70,($('#goal').getBoundingClientRect().bottom||0)+30);gbox=textBoxes()}
  const px=W/2+(G.x-cam.x)*Z,py=H/2+(G.y+4-cam.y)*Z,u=Math.cos(ga),v=Math.sin(ga),ex=u>0?(W-30-px)/u:u<0?(30-px)/u:1e9,ey=v>0?(H-80-py)/v:v<0?(gtop-py)/v:1e9;
- let r=Math.max(56,Math.min(ex,ey));if(gp.length==2)r=Math.max(56,Math.min(r,o.d*Z-52));r-=calm?0:3+Math.sin(clock*4)*3;c.style.display='block';c.dataset.lab=o.lab;
+ let r=Math.max(56,Math.min(ex,ey));if(gp.length==2)r=Math.max(56,Math.min(r,o.d*Z-52));for(const q of gbox)r=Math.max(46,Math.min(r,boxHit(q,px,py,u,v)-4));gr=c.style.display!='block'?r:gr+(r-gr)*(r<gr?1:1-Math.exp(-dt*9));r=gr;r-=calm?0:3+Math.sin(clock*4)*3;c.style.display='block';c.dataset.lab=o.lab;
  c.style.transform=`translate(${(px+u*r).toFixed(1)}px,${(py+v*r).toFixed(1)}px) rotate(${(ga*180/Math.PI+90).toFixed(1)}deg)`;
  if(!c.dataset.ic){c.dataset.ic=1;c.querySelector('img').src=pic('guide',arrowS())}}
 
@@ -2055,26 +2061,27 @@ function audAct(a){if(a=='audio')return audioPage();if(a=='pausem')return pauseM
  box.addEventListener('keydown',e=>{const v=e.target.closest('.vb'),d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(v&&d){e.preventDefault();e.stopPropagation();const k=v.parentNode.dataset.ch;audSet(k,volN(k)+d)}})}
 
 // ---------- Training day: the Chief shows one thing at a time and you do it. Nothing here counts toward your save. ----------
+const farSide=d=>{const s=G.x<0?-1:1,p={x:s*Math.max(d,Math.min(420,Math.abs(G.x)+170)),y:Math.max(-60,Math.min(130,G.y))};bump(p,26);return p}; // beside you, on the side away from the truck
 const nearMe=(a,d)=>{const p={x:G.x+Math.cos(a)*d,y:G.y+Math.sin(a)*d};bump(p,26);return p};
 const TSTEPS=[
  {n:'Move',t:()=>fine?'Welcome, rookie! Walk to the yellow circle with <b>W A S D</b> or the <b>arrow keys</b>.':'Welcome, rookie! Put your <b>left thumb</b> on the screen and drag to walk to the yellow circle.',
   on(t){t.ring={x:-230,y:60};t.t={...t.ring,lab:'room'}},ok:t=>Math.hypot(G.x-t.ring.x,G.y-t.ring.y)<48},
  {n:'Spray',t:()=>fine?'Fire! Your hose sprays by itself. <b>Point the mouse</b> at the fires.':'Fire! Your hose sprays by itself. Drag your <b>right thumb</b> toward the fires to aim.',
-  on(){for(const a of[-.6,-.1,.3]){const p=nearMe(a,190);spawnFoe('ember',p.x,p.y)}},go(t){let b=null,m=1e9;for(const f of G.foes){const q=Math.hypot(f.x-G.x,f.y-G.y);if(q<m){m=q;b=f}}t.t=b&&m>170?{x:b.x,y:b.y,lab:'fire'}:null},ok:()=>!G.foes.length},
+  on(){for(const a of[-.3,0,.3]){const p=nearMe(a,190);spawnFoe('ember',p.x,p.y)}},go(t){let b=null,m=1e9;for(const f of G.foes){const q=Math.hypot(f.x-G.x,f.y-G.y);if(q<m){m=q;b=f}}t.t=b&&m>170?{x:b.x,y:b.y,lab:'fire'}:null},ok:()=>!G.foes.length},
  {n:'Upgrade',t:()=>'Fires leave <b>water drops</b>. Pick them up to fill the blue bar on top. Then <b>choose an upgrade</b>!',
   on(t){for(let i=0;i<5;i++){const p=nearMe(i*1.25,120);G.drops.push({x:p.x,y:p.y,v:1})}G.need=G.xp+4;G.now=1;t.l=G.lv},go(t){let b=null,m=1e9;for(const d of G.drops){const q=Math.hypot(d.x-G.x,d.y-G.y);if(q<m){m=q;b=d}}t.t=b&&{x:b.x,y:b.y,lab:'drop'}},ok:t=>G.lv>t.l&&G.picks<1},
  {n:'Follow the arrow',t:()=>'The <b>yellow arrow</b> points to the next big fire. Follow it and put the fire out!',
-  on(t){const p=nearMe(2.6,470);const e=spawnFoe('spot',p.x,p.y);e.hp=e.max=70;t.t={x:p.x,y:p.y,lab:'fire'}},ok:()=>!G.foes.length},
+  on(t){const p=nearMe(3.1,300);const e=spawnFoe('spot',p.x,p.y);e.hp=e.max=70;t.t={x:p.x,y:p.y,lab:'fire'}},ok:()=>!G.foes.length},
  {n:'Rescue',t:()=>G.ppl.some(p=>p.on)?'Great! Now walk them to the <b>fire truck</b>.':'Someone needs <b>HELP</b>! Walk up to them.',
-  on(){const p=nearMe(-.9,260);G.ppl=[{x:p.x,y:p.y,on:0,c:1,s:1,an:0,air:90,m:90}];G.s0=G.saved},
+  on(){const p=farSide(260);G.ppl=[{x:p.x,y:p.y,on:0,c:1,s:1,an:0,air:90,m:90}];G.s0=G.saved},
   go(t){const p=G.ppl[0];t.t=p?p.on?{x:0,y:40,lab:'room'}:{x:p.x,y:p.y,lab:'room'}:null},ok:()=>G.saved>G.s0&&G.picks<1},
  {n:'CPR',t:()=>fine?`Too slow, and they pass out! Do <b>CPR</b>: press the <b>arrow keys</b> in order. One wrong and you start over. You can't move or spray, so <b>fires can hurt you</b>!`:`Too slow, and they pass out! Do <b>CPR</b>: tap the <b>arrows</b> in order. One wrong and you start over. You can't move or spray, so <b>fires can hurt you</b>!`,
-  on(){const p=nearMe(-.5,230);G.ppl=[{x:p.x,y:p.y,on:0,c:2,s:1,an:0,air:0,m:90,down:1}]},
+  on(){const p=farSide(230);G.ppl=[{x:p.x,y:p.y,on:0,c:2,s:1,an:0,air:0,m:90,down:1}]},
   go(t){const p=G.ppl[0];t.t=p&&!p.on?{x:p.x,y:p.y,lab:'room'}:null},ok:()=>!G.cpr&&G.ppl[0]&&G.ppl[0].on},
  {n:'Pets',t:()=>`This is <b>Sparky</b>. Every pet has a power. ${fine?'Press <b>E</b>':'Tap the <b>pet button</b>'} to use it!`,
   on(){G.ppl=[];G.petk='dog';G.pet=null;G.pcd=0;for(let i=0;i<7;i++){const p=nearMe(i*.9,120);spawnFoe('ember',p.x,p.y)}},ok:()=>G.pcd>0},
  {n:'Level up',t:()=>'<b>Purple stars</b> raise your firefighter level, and you keep that forever. Grab it!',
-  on(t){G.foes=[];G.ls=[];const p=nearMe(0,210);G.ls=[{x:p.x,y:p.y,vx:0,vy:0,v:5,t:999}];G.lx=0},go(t){const q=G.ls[0];t.t=q?{x:q.x,y:q.y,lab:'drop'}:null},ok:()=>G.lx>0}];
+  on(t){G.foes=[];G.ls=[];const p=farSide(230);G.ls=[{x:p.x,y:p.y,vx:0,vy:0,v:5,t:999}];G.lx=0},go(t){const q=G.ls[0];t.t=q?{x:q.x,y:q.y,lab:'drop'}:null},ok:()=>G.lx>0}];
 function startTrain(){storyIntro();start(6,0,'train');G.lsTip=1;G.petk='none';G.need=999}
 function trainNext(){const t=G.tr;t.i++;t.w=0;t.good=0;t.t=t.ring=null;G.hp=G.max;if(t.i>=TSTEPS.length)return trainEnd(0);if(t.i!=2)G.need=999;TSTEPS[t.i].on(t);coach()}
 function trainStep(dt){const t=G.tr;if(t.i<0)return trainNext();G.hp=Math.max(G.hp,60);const s=TSTEPS[t.i];if(s.go)s.go(t);if(t.i==6&&G.pet&&!t.good)t.ring={x:G.pet.x,y:G.pet.y+8};if(t.i==1)G.drops.forEach(d=>d.on=0);if(t.i<7)G.ls=[];
@@ -2634,6 +2641,73 @@ function neighbor(p){const fl=p.x>G.x+4?-1:1;
  if(p.down){NEI.show(p.c,4,0,p.x+26,p.y+10,1,1,-Math.PI/2);return}
  const st=p.on?neiMoved(p)?1:3:0;NEI.show(p.c,st,NEI.frame(p.s),p.x,p.y+22,fl);if([2,3,6].includes(p.c))hat(p.x,p.y+22-(NEI.top(p.c)+.5)*P,.72)}
 
+// ---------- first training screen: put your thumbs here. then a thumbprint slides the way to drag in steps 1 and 2 ----------
+const THUMB=(()=>{
+ const PW=116,PH=94,YE='#ffd23f',GR='#7dffb8',store={},ez=u=>u*u*(3-2*u),cl=u=>Math.max(0,Math.min(1,u));
+ const cap=(a,b,c,d,r,s=r)=>(X,Y)=>{const t=cl(((X-a)*(c-a)+(Y-b)*(d-b))/((c-a)**2+(d-b)**2||1));return Math.hypot(X-a-t*(c-a),Y-b-t*(d-b))-(r+(s-r)*t)};
+ const all=(...f)=>(X,Y)=>Math.min(...f.map(q=>q(X,Y))),box2=(a,b,c,d,r)=>(X,Y)=>{const u=Math.max(a+r-X,X-c+r),v=Math.max(b+r-Y,Y-d+r);return Math.hypot(Math.max(u,0),Math.max(v,0))+Math.min(0,Math.max(u,v))-r};
+ // layers from back to front: colour inside, a dark line just outside. n = no line
+ function paint(g,w,h,ls){for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){let c='';for(const l of ls){const v=l.f(X+.5,Y+.5);if(v<0)c=l.d&&l.d(X+.5,Y+.5)?l.k:l.c;else if(v<1.15&&!l.n)c=INK}if(c)rect(g,c,X,Y,1,1)}}
+ const mix=(a,b,u)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-u)+parseInt(b.slice(i,i+2),16)*u).toString(16).padStart(2,'0')).join('');
+ const make=(k,w,h,f)=>{if(!store[k]){const c=canv(w,h);f(c.getContext('2d'));store[k]=c}return store[k]};
+ const flip=(g,c)=>{g.save();g.translate(PW,0);g.scale(-1,1);g.drawImage(c,0,0);g.restore()};
+ // the fingers behind and the phone never change
+ const body=()=>make('b'+skinOf(),PW,PH,g=>{const[s,d]=SKINS[skinOf()],f=canv(PW,PH);paint(f.getContext('2d'),40,50,[{f:cap(17,30,27,11.5,4.4,3.8),c:s,k:d,d:(X,Y)=>X<20+(30-Y)*.45},{f:cap(13,38,20,17,4.4,3.8),c:s,k:d,d:X=>X<15}]);g.drawImage(f,0,0);flip(g,f);
+  paint(g,PW,66,[{f:box2(15,14,PW-15,62,6),c:'#e9ecf8',k:'#aab2d2',d:(X,Y)=>Y>59||X>PW-18},{f:box2(17.4,16.4,PW-17.4,59.6,4.4),c:'#1b1733',n:1}]);rect(g,'#4a4470',19,37,1,3)});
+ // one left hand with its thumb tip at a,b. the right hand is the same picture turned around
+ const hand=(a,b)=>make('h'+skinOf()+a+'_'+b,66,PH,g=>{const[s,d]=SKINS[skinOf()],hi=mix(s,'#ffe9d0',.28),na=mix(s,'#ffe6da',.75),bx=13,by=62,dx=a-bx,dy=b-by,D=Math.hypot(dx,dy),kx=bx+dx*.56+dy/D*3.2,ky=by+dy*.56-dx/D*3.2,ul=Math.hypot(a-kx,b-ky),ax=(a-kx)/ul,ay=(b-ky)/ul;
+  const lit=all(cap(9.8,71,9.8,52,6.8,5.6),cap(bx-1.6,by-2.2,kx-1.2,ky-1.8,6.4,3.8),cap(kx-1.2,ky-1.8,a-1,b-1.4,3.8,3.2));
+  paint(g,66,PH,[{f:all(cap(12,72,12,52,8.6,7.4),cap(bx,by,kx,ky,8.2,5.5),cap(kx,ky,a,b,5.5,4.5)),c:s,k:d,d:(X,Y)=>lit(X,Y)>0},{f:cap(bx-2.6,by-6,kx-2.2,ky-2.8,1.5,.9),c:hi,n:1},{f:cap(kx-ay*2.6,ky+ax*2.6,kx+ay*1.6,ky-ax*1.6,.45),c:d,n:1},
+   {f:cap(a-ax*1.6,b-ay*1.6,a+ax*1.4,b+ay*1.4,2.7,2.3),c:na,n:1},{f:cap(a-ax-1,b-ay-.6,a+ax*1.2-.8,b+ay*1.2-.8,.7),c:mix(na,'#ffffff',.6),n:1},
+   {f:cap(4,82,21,85,6.2),c:'#e0a024',k:'#b37a14',d:(X,Y)=>Y>86||X>22},{f:cap(1,82,25,86,1.2),c:'#f7f08a',n:1},{f:cap(4,74.6,22,77.4,2.2),c:'#ffc93c',k:'#d99a24',d:(X,Y)=>Y>78}])});
+ const LEN=3.4,beat=t=>{const q=(t%LEN)/LEN,out=ez(cl((q-.86)/.08));return{q,e:ez(cl((q-.12)/.16))*(1-out),up:q<.08?1-ez(q/.08):out,w:cl((q-.18)/.5),k:q>.93?cl((q-.93)/.05):q<.04?1-q/.04:0}};
+ // the little screen: the thumb really does what you see
+ let sc=null,ph=null;
+ function screen(L,b,t){if(!sc)sc=canv(72,38);const g=sc.getContext('2d');g.imageSmoothingEnabled=false;g.globalAlpha=1;rect(g,'#5b679c',0,0,72,38);rect(g,'#6f7bb0',0,0,72,5);rect(g,'#8b96c8',0,5,72,1);for(let i=0;i<6;i++)rect(g,'#e0b04a',i*14-2,32,8,1);
+  const mv=b.w,hx=L?58-mv*24:15,walk=L&&mv>0&&mv<1;
+  if(L){oval(g,34,22,10,4.8,YE);oval(g,34,22,6.2,2.7,'#fff3b0')}
+  else{const n=cl((mv-.12)*6),k=1-Math.max(0,mv-.35)/.55;
+   if(k>.05){const f=(t*8|0)%2,s=Math.max(.35,k),Y=26;for(const[c,w,h]of[['#ff6a1f',5,15],['#ffd23f',2.6,8]]){g.fillStyle=c;g.beginPath();g.moveTo(46-w*s,Y);g.quadraticCurveTo(46-w*s,Y-h*s*.6,46+f,Y-h*s);g.quadraticCurveTo(46+w*s,Y-h*s*.6,46+w*s,Y);g.fill()}}
+   else for(let i=0;i<3;i++)rect(g,'#aebbe0',41+i*4,17-cl((mv-.88)*8)*6-i%2*2,3,3);
+   for(let i=0;i<9*n;i++){const u=(i/9+t*2.2)%1*n;rect(g,i%2?'#8fe0ff':'#e8fbff',23+u*18|0,14+u*u*5-Math.sin(u*3)*2|0,3,2)}}
+  rect(g,'#3c4675',hx-6|0,23,12,2);const m=hero(walk?(t*9|0)&3:0).c;g.save();g.translate(Math.round(hx),0);if(L)g.scale(-1,1);g.drawImage(m,-(m.width>>1),25-m.height);g.restore();
+  if(L&&mv>=1)for(let i=0;i<4;i++)rect(g,[GR,YE,'#ff8dbb','#8fe0ff'][i],19+i*9,4+Math.round(Math.sin(t*9+i*2)*2),2,2);
+  if(b.k){g.globalAlpha=b.k;rect(g,'#1a1638',0,0,72,38);g.globalAlpha=1}return sc}
+ function phone(t,L){if(!ph)ph=canv(PW,PH);const g=ph.getContext('2d'),b=beat(t),R0=Math.round,on=[40-R0(b.e*7),46-R0(b.up*3)],off=[37,49];g.imageSmoothingEnabled=false;g.globalAlpha=1;g.clearRect(0,0,PW,PH);g.drawImage(body(),0,0);g.drawImage(screen(L,b,t),22,19);
+  for(const[X,a,c]of[[39,L,'#ffffff'],[PW-39,!L,'#8fe0ff']]){g.strokeStyle=c;g.globalAlpha=a?.95:.35;g.lineWidth=1.4;g.beginPath();g.arc(X,45,8.5,0,T);g.stroke()}g.globalAlpha=1;
+  g.drawImage(hand(...(L?on:off)),0,0);flip(g,hand(...(L?off:on)));return ph}
+ // a big glowing thumbprint on the real glass
+ function print(X,Y,s,t,on,tilt){const c=on?GR:YE,p=(t*.8)%1;x.save();x.translate(X,Y);x.scale(s,s);x.strokeStyle=c;x.lineCap='round';
+  if(!on){x.globalAlpha=1-p;x.lineWidth=2;x.beginPath();x.arc(0,0,21+p*13,0,T);x.stroke();x.globalAlpha=1}
+  oval(x,0,0,22,22,on?'#1f6b4a':'#2a2350');x.lineWidth=2.5;x.beginPath();x.arc(0,0,21,0,T);x.stroke();x.save();x.rotate(tilt);x.lineWidth=1.6;
+  for(const[w,h,a,b]of[[2.6,3.6,0,7],[6,7.6,-3.5,.45],[9.4,11.6,-3.9,.75],[12.8,15.4,-3.6,.5]]){x.beginPath();x.ellipse(0,1,w,h,0,a,b);x.stroke()}x.restore();
+  if(on){x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.moveTo(-8,0);x.lineTo(-2,7);x.lineTo(10,-8);x.stroke()}x.restore()}
+ const words2=(s,X,Y,z,c)=>{x.font=z+'px "Press Start 2P",monospace';x.textAlign='center';x.lineJoin='miter';x.lineWidth=z*.45;x.strokeStyle=INK;x.strokeText(s,X,Y);x.fillStyle=c;x.fillText(s,X,Y)};
+ const spot=()=>{const s=Math.min(3.2,H/206,W/380),l=Math.max(96,W*.12);return{s,l,r:W-l,y:H/2+9*s,top:H/2-103*s}};
+ function start(h){const{s,l,r,y,top}=spot(),t=clock,z=Math.min(14*s,W*.7/21),done=h[0]&&h[1],d=devicePixelRatio||1,k=Math.max(1,Math.floor(s*d))/d;
+  x.globalAlpha=.95;rect(x,'#1d1838',0,0,W,H);x.globalAlpha=1;words2(done?'Great!':'Put your thumbs here!',W/2,top+32*s,done?z*1.35:z,done?GR:YE);
+  const c=phone(t%LEN,t%(LEN*2)<LEN);x.drawImage(c,W/2-PW*k/2,top+48*s,PW*k,PH*k);
+  for(const q of[0,1]){const e=q?1:-1,a=W/2+e*62*s,b=(q?r:l)-e*28*s;for(let i=0;i<7;i++){const u=(i/7+t*.35)%1;x.globalAlpha=h[q]?.2:Math.sin(u*Math.PI);rect(x,YE,a+(b-a)*u-3,y-3,7,7)}}x.globalAlpha=1;
+  print(l,y,s,t,h[0],.3);print(r,y,s,t+.3,h[1],-.3);const w=Math.max(11,8*s);words2('WALK',l,y+42*s,w,'#fff6e6');words2('AIM',r,y+42*s,w,'#fff6e6');words2('Hold your phone like this',W/2,top+170*s,Math.min(9*s,W*.5/25),'#fff6e6')}
+ // steps 1 and 2: the thumbprint slides toward the thing you need, and leaves once the thumb is dragging
+ let idle=9;const wantTo=()=>{const q=G.tr;if(q.i==0&&q.ring)return q.ring;let b=null,m=1e9;if(q.i==1)for(const f of G.foes){const e=Math.hypot(f.x-G.x,f.y-G.y);if(e<m){m=e;b=f}}return b};
+ function showing(){const q=G&&G.tr;if(fine&&!THUMB.test||!q||q.good||q.i!=0&&q.i!=1||mode!='play')return null;return wantTo()}
+ function slide(o){const j=G.tr.i?joy2:joy,p=spot(),s=p.s*.78,t=clock,b=beat(t%LEN),a=Math.atan2(o.y-G.y,o.x-G.x),X=j?j.x:G.tr.i?p.r-2*s:p.l+2*s,Y=j?j.y:p.y-9*s,m=20*s*b.e;
+  x.globalAlpha=.8;x.setLineDash([8,6]);x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(X,Y,23*s,0,T);x.stroke();x.setLineDash([]);x.globalAlpha=1;print(X+Math.cos(a)*m,Y+Math.sin(a)*m,s,t,0,G.tr.i?-.3:.3);
+  x.save();x.translate(X,Y-34*s);x.rotate(a);x.lineWidth=3.5*s;x.strokeStyle=YE;x.lineCap='butt';for(let i=0;i<3;i++){const u=((t*1.6-i*.22)%1+1)%1,q=(i-1)*8*s;x.globalAlpha=.25+.75*Math.max(0,1-Math.abs(u-.3)*2.6);x.beginPath();x.moveTo(q-2.5*s,-6*s);x.lineTo(q+2.5*s,0);x.lineTo(q-2.5*s,6*s);x.stroke()}x.restore();x.globalAlpha=1}
+ return{len:LEN,beat,phone,start,slide,showing,test:0,store,
+  // a finger only has to land once, so one-handed kids never get stuck here
+  hold(){const q=G&&G.tr;if(!q||q.i>=0)return;q.hold=[0,0];q.hw=0;q.hx=G.x;q.hy=G.y;idle=9;const c=$('#coach');c.style.display='grid';$('#hud').className='tr hold'},
+  step(dt){const q=G.tr,h=q.hold;G.x=q.hx;G.y=q.hy;for(const[i,j]of[[0,joy],[1,joy2]])if(j&&!h[i]){h[i]=1;beep(i?880:660,.14,'triangle',.06);buzz('ok')}if(h[0]&&h[1]){if(!q.hw)sfx('level');if((q.hw+=dt)>1){q.hold=null;$('#hud').className='tr';return 1}}return 0},
+  idle(dt){const j=G.tr.i?joy2:joy;idle=j&&(j.dx||j.dy)?0:idle+dt;return idle>1.2},reset(){idle=9}}})();
+// training: look a little lower so your firefighter and the goal sit above the text box
+let cuT=-9,cuV=0;function coachUp(){if(clock-cuT>.25||clock<cuT){cuT=clock;const e=$('#coach');cuV=e&&!(G&&G.tr&&G.tr.hold)?Math.min(H*.11,Math.max(0,H-e.getBoundingClientRect().top)/2)/Z:0}return cuV}
+{const s0=startTrain;startTrain=()=>{s0();if(!fine)THUMB.hold()};
+ const t0=trainStep;trainStep=dt=>{if(G.tr.hold&&!THUMB.step(dt))return;t0(dt);if(G&&G.tr)G.tr.idle=THUMB.idle(dt)};
+ const n0=trainNext;trainNext=()=>{THUMB.reset();n0()};
+ const d0=drawSticks;drawSticks=()=>{const q=G&&G.tr;if(q&&q.hold&&mode=='play')return THUMB.start(q.hold);const o=THUMB.showing();if(!o)return d0();
+  if(joy)stickArt(joy.x,joy.y,joy.dx,joy.dy,'#ffffff',.5);if(joy2)stickArt(joy2.x,joy2.y,joy2.dx,joy2.dy,'#5fd4ff',.6);if(q.idle!==false)THUMB.slide(o)}}
+
 // ---------- volunteers: with the Volunteer Crew upgrade, a rescued person may grab a helmet and fight beside you ----------
 const CREWP=[0,.2,.3,.4,.5,.6],CREWM=[0,1,1,2,2,3]; // chance and how many at once, by upgrade level
 ITEMS.crew={n:'Volunteer Crew',d:['People you save may stay and help. 20% chance','30% chance','40% chance, and up to 2 helpers','50% chance','60% chance, and up to 3 helpers']};
@@ -2773,7 +2847,7 @@ const tkGoal=()=>{const t=G.tk;return t.broke>0?'Dodge! The '+VN()+' is ready in
 function tkObj(){const t=G.tk;if(t.broke>0)return null;if(!inT())return{x:t.x,y:t.y,lab:'tk',id:'tk',d:Math.hypot(t.x-G.x,t.y-G.y)};if(atSea()?t.hp>t.max*.35:t.wat>tkWater()*.12)return null;const h=t.hy.reduce((a,b)=>Math.hypot(a.x-t.x,a.y-t.y)<Math.hypot(b.x-t.x,b.y-t.y)?a:b);return{x:h.x,y:h.y,lab:'hyd',id:'hyd',d:Math.hypot(h.x-t.x,h.y-t.y)}}
 // the camera pulls back while you drive
 // and leans toward the boss so both fit on the screen
-function tkCam(k){if(!G||G.home)return 0;if(!G.tk)return bossCam(k);const e=G.foes.find(isTB);if(!e)return 0;const m=k=='x'?170:135;return Math.max(-m,Math.min(m,(e[k]-G[k])*.45))}
+function tkCam(k){if(!G||G.home)return 0;if(G.tr)return k=='y'?coachUp():0;if(!G.tk)return bossCam(k);const e=G.foes.find(isTB);if(!e)return 0;const m=k=='x'?170:135;return Math.max(-m,Math.min(m,(e[k]-G[k])*.45))}
 function tkZoom(dt){const w=Z0*(inT()&&mode!='over'?TKZ:1);Z=Math.abs(w-Z)<.004?w:Z+(w-Z)*Math.min(1,dt*4)}
 
 // ---------- two more truck bosses. beat one to open the next ----------
