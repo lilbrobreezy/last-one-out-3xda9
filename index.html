@@ -2058,9 +2058,9 @@ function audAct(a){if(a=='audio')return audioPage();if(a=='pausem')return pauseM
 const nearMe=(a,d)=>{const p={x:G.x+Math.cos(a)*d,y:G.y+Math.sin(a)*d};bump(p,26);return p};
 const TSTEPS=[
  {n:'Move',t:()=>fine?'Welcome, rookie! Walk to the yellow circle with <b>W A S D</b> or the <b>arrow keys</b>.':'Welcome, rookie! Put your <b>left thumb</b> on the screen and drag to walk to the yellow circle.',
-  on(t){t.ring={x:230,y:170};t.t={...t.ring,lab:'room'}},ok:t=>Math.hypot(G.x-t.ring.x,G.y-t.ring.y)<48},
+  on(t){t.ring={x:-230,y:60};t.t={...t.ring,lab:'room'}},ok:t=>Math.hypot(G.x-t.ring.x,G.y-t.ring.y)<48},
  {n:'Spray',t:()=>fine?'Fire! Your hose sprays by itself. <b>Point the mouse</b> at the fires.':'Fire! Your hose sprays by itself. Drag your <b>right thumb</b> toward the fires to aim.',
-  on(){for(const a of[-.5,.1,.7]){const p=nearMe(a,190);spawnFoe('ember',p.x,p.y)}},go(t){let b=null,m=1e9;for(const f of G.foes){const q=Math.hypot(f.x-G.x,f.y-G.y);if(q<m){m=q;b=f}}t.t=b&&m>170?{x:b.x,y:b.y,lab:'fire'}:null},ok:()=>!G.foes.length},
+  on(){for(const a of[-.6,-.1,.3]){const p=nearMe(a,190);spawnFoe('ember',p.x,p.y)}},go(t){let b=null,m=1e9;for(const f of G.foes){const q=Math.hypot(f.x-G.x,f.y-G.y);if(q<m){m=q;b=f}}t.t=b&&m>170?{x:b.x,y:b.y,lab:'fire'}:null},ok:()=>!G.foes.length},
  {n:'Upgrade',t:()=>'Fires leave <b>water drops</b>. Pick them up to fill the blue bar on top. Then <b>choose an upgrade</b>!',
   on(t){for(let i=0;i<5;i++){const p=nearMe(i*1.25,120);G.drops.push({x:p.x,y:p.y,v:1})}G.need=G.xp+4;G.now=1;t.l=G.lv},go(t){let b=null,m=1e9;for(const d of G.drops){const q=Math.hypot(d.x-G.x,d.y-G.y);if(q<m){m=q;b=d}}t.t=b&&{x:b.x,y:b.y,lab:'drop'}},ok:t=>G.lv>t.l&&G.picks<1},
  {n:'Follow the arrow',t:()=>'The <b>yellow arrow</b> points to the next big fire. Follow it and put the fire out!',
@@ -2069,7 +2069,7 @@ const TSTEPS=[
   on(){const p=nearMe(-.9,260);G.ppl=[{x:p.x,y:p.y,on:0,c:1,s:1,an:0,air:90,m:90}];G.s0=G.saved},
   go(t){const p=G.ppl[0];t.t=p?p.on?{x:0,y:40,lab:'room'}:{x:p.x,y:p.y,lab:'room'}:null},ok:()=>G.saved>G.s0&&G.picks<1},
  {n:'CPR',t:()=>fine?`Too slow, and they pass out! Do <b>CPR</b>: press the <b>arrow keys</b> in order. One wrong and you start over. You can't move or spray, so <b>fires can hurt you</b>!`:`Too slow, and they pass out! Do <b>CPR</b>: tap the <b>arrows</b> in order. One wrong and you start over. You can't move or spray, so <b>fires can hurt you</b>!`,
-  on(){const p=nearMe(.6,230);G.ppl=[{x:p.x,y:p.y,on:0,c:2,s:1,an:0,air:0,m:90,down:1}]},
+  on(){const p=nearMe(-.5,230);G.ppl=[{x:p.x,y:p.y,on:0,c:2,s:1,an:0,air:0,m:90,down:1}]},
   go(t){const p=G.ppl[0];t.t=p&&!p.on?{x:p.x,y:p.y,lab:'room'}:null},ok:()=>!G.cpr&&G.ppl[0]&&G.ppl[0].on},
  {n:'Pets',t:()=>`This is <b>Sparky</b>. Every pet has a power. ${fine?'Press <b>E</b>':'Tap the <b>pet button</b>'} to use it!`,
   on(){G.ppl=[];G.petk='dog';G.pet=null;G.pcd=0;for(let i=0;i<7;i++){const p=nearMe(i*.9,120);spawnFoe('ember',p.x,p.y)}},ok:()=>G.pcd>0},
