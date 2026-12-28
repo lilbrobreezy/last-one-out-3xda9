@@ -1439,7 +1439,7 @@ const wake=()=>{if(document.hidden)return;
  }catch(e){}};
 for(const ev of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(ev,wake,true); // iPhones only let sound start on some of these
 const sleepSnd=()=>{try{if(hush)hush.pause();if(snd&&snd.state=='running')snd.suspend().catch(()=>{})}catch(e){}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)sleepSnd();else if(snd)wake()});addEventListener('pagehide',sleepSnd);addEventListener('pageshow',()=>{if(snd)wake()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){sleepSnd();if(mode=='play')pause()}else if(snd)wake()});addEventListener('pagehide',sleepSnd);addEventListener('pageshow',()=>{if(snd)wake()});
 const MUSV=.24; // how loud the music is
 // music: calm on menus, normal in a mission, intense when fires crowd you or a boss is near, and an emergency track during CPR
 // the picked music: Chill keys on menus, Funky keys on a mission (faster when lots of fires are near), Night drive at a boss, the Panic track during CPR
