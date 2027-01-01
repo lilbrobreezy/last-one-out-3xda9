@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta property="og:title" content="Play my game: Last One Out: Fire Rescue"><meta property="og:description" content="A silly firefighter game. You get to play it early, before it comes out! Free, no sign up."><meta property="og:image" content="preview.png"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><meta charset="utf-8"><title>Last One Out: Fire Rescue</title>
-<meta name="claude:search" content="A playable pixel art bullet heaven action roguelike in the style of Vampire Survivors. You are a firefighter whose hose fires on its own. Pick a call: clear a burning house floor by floor until the big flame comes out, save a forest, stop an oil spill, clear a boat, an office tower and a gas plant, or last in a survival round. Rescue people before their air runs out, or give CPR by matching arrows. Three difficulty levels for kids and teens. Keyboard or touch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Last One Out"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
@@ -4522,7 +4521,7 @@ function loop(n){
  if(!document.hidden&&!CINE.on)draw();
  requestAnimationFrame(loop)}
 // keep a run alive if the page is updated while someone is playing
-const hot=window.claude&&window.claude.hot;
+const hot=null;
 function boot(d){
  if(d&&d.G){G=d.G;uid=d.uid;cam={x:G.x,y:G.y};$('#hud').style.display='block';navK='';if(d.pick){mode='pick';drawPick()}else{mode='play';pause()}}else menu();
  requestAnimationFrame(loop)}
