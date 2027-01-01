@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta property="og:title" content="Play my game: Last One Out: Fire Rescue"><meta property="og:description" content="A silly firefighter game. You get to play it early, before it comes out! Free, no sign up."><meta property="og:image" content="https://lilbrobreezy.github.io/last-one-out-3xda9/preview.png"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><meta charset="utf-8"><title>Last One Out: Fire Rescue</title>
+<html lang="en"><head><meta property="og:title" content="Play my game: Last One Out: Fire Rescue"><meta property="og:description" content="A silly firefighter game. You get to play it early, before it comes out! Free, no sign up."><meta property="og:image" content="preview.png"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><meta charset="utf-8"><title>Last One Out: Fire Rescue</title>
 <meta name="claude:search" content="A playable pixel art bullet heaven action roguelike in the style of Vampire Survivors. You are a firefighter whose hose fires on its own. Pick a call: clear a burning house floor by floor until the big flame comes out, save a forest, stop an oil spill, clear a boat, an office tower and a gas plant, or last in a survival round. Rescue people before their air runs out, or give CPR by matching arrows. Three difficulty levels for kids and teens. Keyboard or touch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Last One Out"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -341,15 +341,15 @@ const ORDER=[0,9,1,10,2,3,4,5,6,7,8],RUNS=[0,9,1,10,2,3,4,5,6],isTB=e=>!!FOES[e.
 const TRAIN={id:'train',n:'Training day',d:'Learn the job',k:'train',D:1,th:'city'};
 const ITEMS={
  hose:{n:'Fire hose',w:1,d:['Sprays where you aim','More damage','Two streams','Faster spray','Three streams','Goes through more fires']},
- axe:{n:'Spinning axes',w:1,d:['An axe circles you','Two axes','More damage','Three axes','Wider circle','Five axes']},
- balloon:{n:'Water balloons',w:1,d:['Lobs a balloon where you aim','Bigger burst','Two balloons','More damage','Three balloons','Huge burst']},
- foam:{n:'Foam ring',w:1,d:['Hurts and slows fires near you','Bigger ring','More damage','Bigger ring','More damage','Massive ring']},
- hydrant:{n:'Hydrant',w:1,d:['Drops a hydrant that sprays all round','More water','Drops more often','More damage','More water','Two at a time']},
- boots:{n:'Light boots',d:['Move 8% faster']},
- tank:{n:'Bigger air tank',d:['+20 max health and heal 20']},
- psi:{n:'More pressure',d:['+12% damage']},
- gloves:{n:'Quick gloves',d:['Weapons fire 8% faster']},
- coat:{n:'Thick coat',d:['Take 1.5 less damage per hit']},
+ axe:{n:'Spinning axes',w:1,d:['An axe spins around you and chops fires!','Two axes','More damage','Three axes','Wider circle','Five axes']},
+ balloon:{n:'Water balloons',w:1,d:['Throws a water balloon. SPLAT!','Bigger burst','Two balloons','More damage','Three balloons','Huge burst']},
+ foam:{n:'Foam ring',w:1,d:['A foam ring hurts and slows fires near you!','Bigger ring','More damage','Bigger ring','More damage','Massive ring']},
+ hydrant:{n:'Hydrant',w:1,d:['Drops a hydrant that sprays everywhere!','More water','Drops more often','More damage','More water','Two at a time']},
+ boots:{n:'Light boots',d:['Run faster! +5%']},
+ tank:{n:'Bigger air tank',d:['More health! +20']},
+ psi:{n:'More pressure',d:['Hit fires harder! +10%']},
+ gloves:{n:'Quick gloves',d:['Spray faster! +10%']},
+ coat:{n:'Thick coat',d:['Fires hurt you less! -5%']},
  radio:{n:'Radio',d:['Pick up water from further away']}};
 const SHOP={hp:['Training','+10 starting health',40],dmg:['Better pump','+6% damage',50],spd:['Cardio','+3% speed',50],luck:['Good eye','One more card to pick from',150,1]};
 // ---------- a run: keep going from call to call with your upgrades until you go down ----------
@@ -410,7 +410,7 @@ let noSave=0;function saveWarn(){if(noSave)return;noSave=1;const d=document.crea
 const fresh=n=>({news:[],L:n,t:0,x:0,y:70,hp:100+save.hp*10,max:100+save.hp*10,face:1,walk:0,inv:0,lv:1,xp:0,need:12,kills:0,saved:0,tot:0,coins:0,it:Object.assign({hose:1},GEAR[save.start]&&save.own.includes(save.start)?{[save.start]:1}:{}),cd:{},foes:[],shots:[],eshots:[],zones:[],drops:[],hyd:[],lobs:[],ppl:[],sw:[],lit:{},spawn:0,pplT:4,ang:0,boss:0,bi:0,picks:0,ring:0,fire:0,fl:0,done:0,map:null,ex:{x:0,y:0},out:0});
 // a mission starts calm and builds up. new players and the first house get longer to warm up
 const EASE=()=>G.tr||deep()?1:Math.min(1,.4+.6*G.t/(G.L==0||(save.runs||0)<=3?120:75));
-const lv=k=>G.it[k]||0,pw=()=>(1+LVPOW*((G.lv||1)-1))*(1+.12*lv('psi'))*(1+.06*save.dmg)*(G.sup>0?1.6:1),haste=()=>Math.pow(.92,lv('gloves')),LV=()=>G.tr?TRAIN:LEVELS[G.L],big=e=>FOES[e.k].big;
+const lv=k=>G.it[k]||0,pw=()=>(1+LVPOW*((G.lv||1)-1))*(1+.1*lv('psi'))*(1+.06*save.dmg)*(G.sup>0?1.6:1),haste=()=>1/(1+.1*lv('gloves')),LV=()=>G.tr?TRAIN:LEVELS[G.L],big=e=>FOES[e.k].big;
 function beep(f,d=.08,type='square',v=.04,to){
  if(mute||!snd)return;
  const o=snd.createOscillator(),g=snd.createGain(),n=snd.currentTime;
@@ -536,7 +536,7 @@ function hurt(e,d,kx=0,ky=0){
  if(!big(e)&&e.k!='spot'){e.x+=kx;e.y+=ky}
  if(nums.length<24)nums.push({x:e.x+R(8,-8),y:e.y-14,v:Math.max(1,Math.round(d)),t:.55,sh:e.sh})}
 function hitMe(d,by){if(inT())return tkHit(d);if(G.tk)d*=.4;if(G.inv>0||G.shield>0||G.home||G.dn||CO.guest)return;d*=1+RUNUP.dmg*deep();if(LV().k=='rooms'&&!isKing())d*=LV().id=='house'&&!deep()?.55:1+(LV().D-1)*[.05,.14,.18][dif()]; // the first house goes easy on new players
- const q=Math.max(2,d-1.5*lv('coat'))*[.45,.85,1.35][dif()]*helpF()*(LV().k=='endless'?1+G.t/400:1);G.hp-=q*petDef();if(by)G.by=by;G.inv=[.85,.65,.5][dif()];shake=9;stop=Math.max(stop,.07);puff(G.x,G.y,'#ff5a4a',10,200);beep(140,.15,'sawtooth',.06,60)}
+ const q=Math.max(2,d*(1-.05*lv('coat')))*[.45,.85,1.35][dif()]*helpF()*(LV().k=='endless'?1+G.t/400:1);G.hp-=q*petDef();if(by)G.by=by;G.inv=[.85,.65,.5][dif()];shake=9;stop=Math.max(stop,.07);puff(G.x,G.y,'#ff5a4a',10,200);beep(140,.15,'sawtooth',.06,60)}
 function near(px,py,max){let b=null,m=max*max;for(const e of G.foes){const d=(e.x-px)**2+(e.y-py)**2;if(d<m&&sees(px,py,e.x,e.y)){m=d;b=e}}return b}
 function splash(px,py,r,d){
  for(const e of G.foes)if(Math.hypot(e.x-px,e.y-py)<r+FOES[e.k].r)hurt(e,d);
@@ -636,7 +636,7 @@ function moveMe(dt,ix,iy,main){const L=LV();let slow=1;
  if(L.th=='yard')for(const p of propsIn(G.x-560,G.y-460,G.x+560,G.y+460))if(p.k=='slick'){const on=Math.hypot(G.x-p.x,(G.y+20-p.y)*1.4)<62;
   if(G.lit[p.id]>0){if(main)G.lit[p.id]-=dt;if(on)hitMe(11,'burn')}else if(!main);else if(G.lit[p.id]===undefined||(G.lit[p.id]-=dt)<-5){if(G.foes.some(e=>Math.hypot(e.x-p.x,e.y-p.y)<44))G.lit[p.id]=4}
   if(on)slow=.62}
- const spd=168*slow*petSpd()*(G.zoomT>0?1.4:1)*(1+.08*lv('boots'))*(1+.03*save.spd)*(G.ppl.some(p=>p.on)?.93:1);
+ const spd=168*slow*petSpd()*(G.zoomT>0?1.4:1)*(1+.05*lv('boots'))*(1+.03*save.spd)*(G.ppl.some(p=>p.on)?.93:1);
  if(ix||iy)G.md=Math.atan2(iy,ix);const ac=Math.min(1,dt*(ix||iy?13:16));G.vx=(G.vx||0)+(ix*spd-(G.vx||0))*ac;G.vy=(G.vy||0)+(iy*spd-(G.vy||0))*ac;G.x+=G.vx*dt;G.y+=G.vy*dt;if(ix)G.face=Math.sign(ix);G.walk=ix||iy?G.walk+dt*22:0;G.inv-=dt;G.fire-=dt;doorHelp(ix,iy,dt,spd);bump(G,9);
 }
 function people(dt,two){const L=LV();
@@ -745,16 +745,16 @@ function start(n=0,brief0=1,tw='',carry=null){CARRY=null;
  if(carry)crewBack(carry.vol);if(LV().k=='truck'){const t=tkNew(0,0,0,0);if(atSea()){t.x=t.tx=-260;t.y=170;t.in=[0,1,CO.on?1:0];t.inn=t.told=1;G.x=t.x;G.y=t.y}else{G.x=-250;G.y=150}cam={x:G.x,y:G.y}}
  if(CO.on)coStart(n,tw,carry);
  if(LV().k=='rooms')loadFloor(0);else say({hunt:LV().pets?'Walk up to the lost pets. They will follow you!':LV().need?'Follow the arrow to a burning tree':'Follow the arrow and stand by the valve',timed:fine?'Your hose sprays at the mouse. Aim and move!':'Left thumb walks, right thumb aims',endless:'Last as long as you can',truck:atSea()?(fine?'WASD drives. Aim the water with the mouse!':'Left thumb drives. Right thumb aims the water!'):'Something huge is coming! Get in the truck'}[LV().k])}
-function options(){
+function options(first=0){
  const own=Object.keys(ITEMS).filter(k=>ITEMS[k].w&&lv(k)).length;
  const a=Object.keys(ITEMS).filter(k=>okItem(k)&&(ITEMS[k].w?lv(k)<6&&(lv(k)||own<4):lv(k)<(ITEMS[k].sup?1:5)));
  for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
- a.sort((p,q)=>(ITEMS[q].sup?1:0)-(ITEMS[p].sup?1:0));return a.slice(0,3+save.luck)}
+ a.sort((p,q)=>(ITEMS[q].sup?1:0)-(ITEMS[p].sup?1:0));if(first&&!a.some(k=>ITEMS[k].sup)){const nw=a.filter(k=>ITEMS[k].w&&!ITEMS[k].sup&&!lv(k)).slice(0,2),g=a.filter(k=>!ITEMS[k].w&&!ITEMS[k].sup).slice(0,1),f=[...nw,...g];return[...f,...a.filter(k=>!f.includes(k))].slice(0,3+save.luck)}return a.slice(0,3+save.luck)}
 // one choice per stop: any other upgrades you earned are added for you, so the game stops less
 const gain=k=>{G.it[k]=lv(k)+1;if(k=='tank'){G.max+=20;G.hp=Math.min(G.max,G.hp+20)}if(ITEMS[k].sup){save.st.combos++;if(!save.cmb.includes(k))save.cmb.push(k);fanfare();confetti(G.x,G.y,40,320);buzz('big');medals()}};
 function levelUp(){
  G.picks--;G.also=[];if(!CO.on&&!G.tr)while(G.picks>0){G.picks--;const a=options().filter(q=>!ITEMS[q].sup),k=a.find(q=>lv(q)&&ITEMS[q].w)||a.find(q=>lv(q))||a[0];if(!k)break;gain(k);G.also.push(k)}
- const o=options();
+ const o=options(!G.pops&&!deep());
  if(!o.length){G.hp=Math.min(G.max,G.hp+20);return}
  mode='pick';G.pt=G.t;G.pops=(G.pops||0)+1;joy=null;addFx({k:'ring',x:G.x,y:G.y,t:.5,r:140,c:'#5fd4ff'});kick=1;G.opts=o;sfx('level');beep(440,.25,'triangle',.06,880);drawPick();if(CO.on)coPicks()}
 const pips=(l,m)=>`<div class="pips">${Array.from({length:m},(_,i)=>`<i class="${i<l?'on':i==l?'new':''}"></i>`).join('')}</div>`;
@@ -3698,7 +3698,7 @@ function coFallen(){const fall=()=>{G.dn=1;G.hp=0;G.vx=G.vy=0;if(G.cpr){for(cons
  if(G.hp<=0&&!G.dn){fall();coSay('You are down! Your friend can save you with CPR','Your friend is down! Walk up and do CPR')}
  if(P2.hp<=0&&!P2.dn){asP2(fall);coSay('Your friend is down! Walk up and do CPR','You are down! Your friend can save you with CPR')}
  return G.dn&&P2.dn}
-function coPicks(){CO.me=CO.him=0;const o=asP2(options);if(!o.length){CO.him=1;return}coSend({t:'pick',o,it:P2.it,lv:G.lv,n:G.picks,gt:G.t})}
+function coPicks(){CO.me=CO.him=0;const fst=G.pops==1&&!deep(),o=asP2(()=>options(fst));if(!o.length){CO.him=1;return}coSend({t:'pick',o,it:P2.it,lv:G.lv,n:G.picks,gt:G.t})}
 function coPickDone(){if(CO.me&&CO.him){play();coSend({t:'go'});if(G.picks>0)levelUp()}else if(CO.me){mode='pickw';show('<h2>Nice pick!</h2><p class="wait">Your friend is picking...</p>')}}
 const r0=v=>Math.round(v||0),r2=v=>Math.round((v||0)*100)/100;
 const packMe=o=>({x:r0(o.x),y:r0(o.y),face:o.face,walk:r2(o.walk),inv:r2(o.inv),fire:r2(o.fire),aim:r2(o.aim),hp:r2(o.hp),max:o.max,it:o.it,ang:r2(o.ang),cpr:o.cpr,petk:o.petk,pcd:r2(o.pcd),shield:r2(o.shield),rain:r2(o.rain),dn:o.dn});
@@ -4431,7 +4431,7 @@ const ES={
 // upgrades
 'Pick an upgrade!':'¡Elige una mejora!','Gear up!':'¡Equípate!','This is a tougher call, so you start with # free upgrade.':'Esta misión es más difícil: empiezas con # mejora gratis.','This is a tougher call, so you start with # free upgrades.':'Esta misión es más difícil: empiezas con # mejoras gratis.','New gear':'Equipo nuevo','New weapon':'Arma nueva','Click one, or press # to #':'Haz clic en una, o pulsa # a #','Tap one':'Toca una',
 'Fire hose':'Manguera','Spinning axes':'Hachas giratorias','Water balloons':'Globos de agua','Foam ring':'Anillo de espuma','Hydrant':'Hidrante','Light boots':'Botas ligeras','Bigger air tank':'Tanque de aire grande','More pressure':'Más presión','Quick gloves':'Guantes rápidos','Thick coat':'Abrigo grueso','Radio':'Radio',
-'Sprays where you aim':'Moja donde apuntas','More damage':'Más daño','Two streams':'Dos chorros','Faster spray':'Chorro más rápido','Three streams':'Tres chorros','Goes through more fires':'Atraviesa más fuegos','An axe circles you':'Un hacha gira a tu alrededor','Two axes':'Dos hachas','Three axes':'Tres hachas','Wider circle':'Círculo más grande','Five axes':'Cinco hachas','Lobs a balloon where you aim':'Lanza un globo donde apuntas','Bigger burst':'Explosión más grande','Two balloons':'Dos globos','Three balloons':'Tres globos','Huge burst':'Explosión enorme','Hurts and slows fires near you':'Daña y frena los fuegos cercanos','Bigger ring':'Anillo más grande','Massive ring':'Anillo gigante','Drops a hydrant that sprays all round':'Pone un hidrante que moja todo','More water':'Más agua','Drops more often':'Sale más seguido','Two at a time':'Dos a la vez','Move #% faster':'Corre #% más rápido','+# max health and heal #':'+# de vida y cura #','+#% damage':'+#% de daño','Weapons fire #% faster':'Tus armas son #% más rápidas','Take #.# less damage per hit':'Recibes #.# menos de daño por golpe','Pick up water from further away':'Recoge agua desde más lejos',
+'Sprays where you aim':'Moja donde apuntas','More damage':'Más daño','Two streams':'Dos chorros','Faster spray':'Chorro más rápido','Three streams':'Tres chorros','Goes through more fires':'Atraviesa más fuegos','An axe circles you':'Un hacha gira a tu alrededor','Two axes':'Dos hachas','Three axes':'Tres hachas','Wider circle':'Círculo más grande','Five axes':'Cinco hachas','Lobs a balloon where you aim':'Lanza un globo donde apuntas','Bigger burst':'Explosión más grande','Two balloons':'Dos globos','Three balloons':'Tres globos','Huge burst':'Explosión enorme','Hurts and slows fires near you':'Daña y frena los fuegos cercanos','Bigger ring':'Anillo más grande','Massive ring':'Anillo gigante','Drops a hydrant that sprays all round':'Pone un hidrante que moja todo','More water':'Más agua','Drops more often':'Sale más seguido','Two at a time':'Dos a la vez','Run faster! +#%':'¡Corre más rápido! +#%','Hit fires harder! +#%':'¡Pega más fuerte! +#%','Spray faster! +#%':'¡Dispara más rápido! +#%','Fires hurt you less! -#%':'¡El fuego te duele menos! -#%','More health! +#':'¡Más vida! +#','An axe spins around you and chops fires!':'¡Un hacha gira a tu alrededor y corta fuegos!','Throws a water balloon. SPLAT!':'Lanza un globo de agua. ¡SPLAT!','A foam ring hurts and slows fires near you!':'¡Un anillo de espuma daña y frena los fuegos cercanos!','Drops a hydrant that sprays everywhere!':'¡Pone un hidrante que moja todo!','Move #% faster':'Corre #% más rápido','+# max health and heal #':'+# de vida y cura #','+#% damage':'+#% de daño','Weapons fire #% faster':'Tus armas son #% más rápidas','Take #.# less damage per hit':'Recibes #.# menos de daño por golpe','Pick up water from further away':'Recoge agua desde más lejos',
 // after a call
 'The fire is out!':'¡Fuego apagado!','FIRE IS OUT!':'¡FUEGO APAGADO!','time':'tiempo','saved':'a salvo','fires out':'apagados','coins':'monedas','Score':'Puntos','BEST':'RÉCORD','more':'más','+# more':'+# más','+# XP from level stars':'+# XP de las estrellas','Next call':'Siguiente','Again':'Otra vez','Play again':'Jugar otra vez','All calls':'Misiones','Double coins':'Doble de monedas','Watch an ad: +#':'Mira un anuncio: +#','Badge: First call':'Medalla: Primera misión','Badge: Perfect call':'Medalla: Misión perfecta','Badge: Truck hero':'Medalla: Héroe del camión','New outfit: Party Star':'Traje nuevo: Estrella de Fiesta',
 'The crew pulled you out':'Tu equipo te rescata','So close! Try again.':'¡Casi! Inténtalo otra vez.','Try again':'Otra vez','Win # more call: # coins!':'Gana # misión más: ¡# monedas!','Keep going?':'¿Seguimos?','You got knocked down! Get back up and finish the job.':'¡Te derribaron! Levántate y termina el trabajo.','Get up for # coins':'Levántate por # monedas','You have # coins. You can get up # times each run.':'Tienes # monedas. Puedes levantarte # veces.','No thanks':'No, gracias',
